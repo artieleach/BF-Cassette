@@ -1,0 +1,44 @@
+﻿Group,Budget,Part,Buy,USD each,USD extended,Notes,Listing
+01 Motion,Original,Adafruit 324 • NEMA 17 motor,3,14.00,42.00,"12 V, 350 mA per phase, 200 full steps per turn.",https://www.adafruit.com/product/324
+01 Motion,Original,Adafruit 1297 • motor bracket,3,8.95,26.85,53–53.5 mm deep. Use the shim on the feed bracket only.,https://www.adafruit.com/product/1297
+01 Motion,Original,Pololu 1182 • A4988 driver,3,8.95,26.85,One per motor. The included header strips need soldering.,https://www.pololu.com/product/1182
+01 Motion,Original,Pololu 1998 • 5 mm hub pair,1,11.49,11.49,Two aluminum hubs with set screws. One per reel.,https://www.pololu.com/product/1998
+01 Motion,Original,Pololu 1076 • M3 × 8 mm screws,1,2.38,2.38,25-pack. Use four per hub before bonding the halves.,https://www.pololu.com/product/1076
+01 Motion,Original,Adafruit 1176 • 5 to 8 mm coupler,1,4.95,4.95,Only the center motor needs this flex coupling.,https://www.adafruit.com/product/1176
+01 Motion,Original,Phidgets TRM4000 • four 8 mm shafts,1,17.12,17.12,4 × 120 mm. Estimate includes $10 handling and four $1 cuts.,https://www.phidgets.com/?prodid=730
+01 Motion,Original,PwnCNC • 608-ZZ bearings,1,4.99,4.99,"10-pack, 8 × 22 × 7 mm. Use eight. Keep two as spares.",https://pwncnc.com/products/608-zz-ball-bearings-10pk
+01 Motion,Original,Danco 96726 • #9 O-rings,1,3.78,3.78,10-pack. Two form the tires on the center drive roller.,https://www.homedepot.com/p/100299667
+01 Motion,Original,Adafruit 3986 • optical slot sensor,4,2.95,11.80,Two per tension roller to detect the limits of its normal range.,https://www.adafruit.com/product/3986
+01 Motion,Original,Everbilt 24470 • assorted springs,1,5.97,5.97,"For testing. Try four light extension springs, two per roller.",https://www.homedepot.com/p/327599350
+02 Structure,Original,PureBond 2915 • poplar plywood,1,13.06,13.06,½ in × 2 ft × 2 ft. Cut a 490 × 220 mm base. Save offcuts.,https://www.homedepot.com/p/204853869
+02 Structure,Original,Bambu Lab • 1 kg black PLA,1,17.99,17.99,Includes one spool for both print sets. Allow 600 g with test prints.,https://www.bhphotovideo.com/c/product/1940032-REG/bambu_lab_a00_k00_1_75_1000_spl_us_pla_basic_black.html/overview
+02 Structure,Original,Gorilla 42001 • clear epoxy,1,5.98,5.98,Bond the reel halves and drive roller. Avoid bearings and tires.,https://www.homedepot.com/p/100670610
+02 Structure,Original,Everbilt 801552 • #6 × ½ in screws,1,7.27,7.27,100-pack. For the deck and supports. Pilot-drill the plywood.,https://www.homedepot.com/p/204275068
+02 Structure,Original,Small hardware allowance,1,8.00,8.00,"Clips, opaque flags, ties and guards. See p. 3 for the four guides.",
+03 Electronics,Original,Arducam B0292 • USB camera,1,34.99,34.99,Autofocus. Try your own webcam first if it focuses close enough.,https://www.arducam.com/arducam-usb-autofocus-imx219-b0292.html
+03 Electronics,Original,Adafruit 2700 • yellow 5 mm LEDs,1,4.95,4.95,"25-pack. Use eight, labeled 128 through 1 from left to right.",https://www.adafruit.com/product/2700
+03 Electronics,Original,Adafruit 4294 • 1 kΩ resistors,1,0.75,0.75,25-pack. Fit one in series with each indicator LED.,https://www.adafruit.com/product/4294
+03 Electronics,Original,Adafruit 2784 • 10 kΩ resistors,1,0.75,0.75,25-pack. Use for driver inputs and four sensor pull-ups.,https://www.adafruit.com/product/2784
+03 Electronics,Original,Adafruit 4786 • 5 × 7 cm protoboards,1,2.95,2.95,Cut one 54 × 19 mm carrier per board. Wire panel LEDs directly.,https://www.adafruit.com/product/4786
+03 Electronics,Original,Adafruit 266 • female jumper leads,1,3.95,3.95,40-pack. For logic signals. Cut one end to solder to the boards.,https://www.adafruit.com/product/266
+03 Electronics,Original,Adafruit 290 • 22 AWG hookup wire,1,2.95,2.95,25 ft. Label both ends if using a single color.,https://www.adafruit.com/product/290
+03 Electronics,Original,"Pololu 1774 • 12 V, 3 A adapter",1,21.95,21.95,For the three drivers and both Mini3 lights. Use the Pi’s own supply.,https://www.pololu.com/product/1774
+03 Electronics,Original,LLS1-3A • inline power switch,1,4.99,4.99,5.5 × 2.1 mm barrel connectors. Put the cutoff within reach.,https://www.propscenerylights.com/shop/p/inline-rocker-switch
+03 Electronics,Original,Pololu 2449 • DC jack to terminals,1,2.95,2.95,Center-positive input. Check polarity before connecting.,https://www.pololu.com/product/2449
+03 Electronics,Original,"Mr Circuit • 100 µF, 25 V capacitors",3,0.79,2.37,One at each driver. Fit close to VMOT and GND.,https://www.mrcircuittechnology.com/collections/electrolytic-capacitors/products/electrolytic-capacitor-100uf-25v-6-3x11mm-105c
+04 Printing,Optional,NETUM NT-5890T • receipt printer,1,39.99,39.99,Select USB and US plug. Verify the adapter and USB cable.,https://www.netum.net/products/nt-5890t-thermal-printer
+04 Printing,Optional,Watson • 2¼ in × 50 ft thermal paper,1,9.95,9.95,Five rolls. Check roll diameter against the printer before loading.,https://www.target.com/p/-/A-1013654035
+05 Controls,Optional,Adafruit 1503 • momentary button,4,0.95,3.80,"16 mm panel holes. Run, pause, single-step and reset.",https://www.adafruit.com/product/1503
+05 Controls,Optional,SparkFun • rotary encoder,1,4.95,4.95,Use quadrature contacts for speed. LED illumination is optional.,https://www.sparkfun.com/rotary-encoder-illuminated-rgb.html
+05 Controls,Optional,SparkFun • clear 6 mm knob,1,1.10,1.10,Fits the illuminated encoder shaft.,https://www.sparkfun.com/clear-plastic-knob.html
+06 Optics,Added,First Surface Mirror • custom glass,1,52.21,52.21,"Calculator in mm. Height 17, width 100, thickness 1.9, quantity 1.",https://www.firstsurfacemirror.com/glass-first-surface-mirror/
+06 Optics,Added,Pololu 2696 • M3 × 12 mm screws,1,2.38,2.38,25-pack. One through each printed arm into the tray.,https://www.pololu.com/product/2696
+06 Optics,Added,Pololu 1069 • M3 hex nuts,1,2.97,2.97,25-pack. Insert one nut in each pocket before mounting the tray.,https://www.pololu.com/product/1069
+06 Optics,Added,Everbilt 803518 • M3 flat washers,1,2.25,2.25,5-pack. Put one washer under each pivot screw head.,https://www.homedepot.com/p/204284512
+06 Optics,Added,Wired4Signs Mini3 • LED-301MT-W,2,0.98,1.96,"Choose Ice White. Two 12 V modules, 0.24 W each. Price per module.",https://www.wired4signsusa.com/products/mini3-led-sign-module-mini-series
+06 Optics,Added,OPTIX 11G0810A • clear acrylic,1,4.98,4.98,"8 × 10 in, 0.080 in thick. Cut both the cursor bridge and slit cover.",https://www.lowes.com/pd/OPTIX-0-08-in-T-x-8-in-W-x-10-in-L-Clear-Acrylic-Sheet/3143395
+06 Optics,Added,Sharpie 30002 • red fine-tip marker,1,2.39,2.39,Draw two thin lines 7 mm apart on the underside of the bridge.,https://www.staples.com/sharpie-permanent-marker-fine-tip-red-30002/product_498246
+07 Enclosure and guides,Added,Zoro Select 2XMG5 • white acetal rod,1,5.65,5.65,½ in × 12 in. Cut four 68 mm lengths. Smooth and deburr the ends.,https://www.zoro.com/zoro-select-white-acetal-homopolymer-rod-stock-1-ft-l-12-dia-2xmg5/i/G2986374/
+07 Enclosure and guides,Added,ProWood 708269 • birch plywood,1,14.04,14.04,¼ in × 2 ft × 4 ft. The shell layout assumes a 5.6 mm actual thickness.,https://www.lowes.com/pd/ProWood-1-4-in-x-2-ft-x-4-ft-Birch-Plywood/5017541755
+07 Enclosure and guides,Added,Madison Mill 444506 • poplar cleats,2,2.44,4.88,½ in square × 36 in each. Cut short blocks for panel joints and arms.,https://www.lowes.com/pd/Madison-Mill-Square-Wood-Poplar-Dowel-Actual-36-in-L-x-0-5-in-dia/3041503
+07 Enclosure and guides,Added,eStreetPlastics #2064 • smoke gray,1,8.09,8.09,Transparent ⅛ in × 11¾ × 19 in. Cut a 390 × 150 mm reel window.,https://estreetplastics.com/product/1-8-x-11-75-x-19-gray-smoked-plexiglass-acrylic-sheet-cast-2064/

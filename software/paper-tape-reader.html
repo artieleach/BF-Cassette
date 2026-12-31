@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paper tape reader · TURING 01</title>
+  <style>
+    :root {
+      color-scheme:light;
+      --font-size-base:16px;
+      --foreground:#242b2b;
+      --muted:#fffdf2;
+      --viz-series-1:#d64b13;
+      --secondary:#525953;
+      --paper:#fbf6e9;
+      --line:#c5b99f;
+    }
+    * {box-sizing:border-box}
+    body {
+      margin:0; color:var(--foreground); background:#e6ddca;
+      font:var(--font-size-base)/1.45 system-ui,sans-serif;
+      min-height:100vh; min-height:100svh;
+      display:grid; align-items:center; justify-items:center;
+      padding:clamp(.5rem,3vw,2.5rem);
+    }
+    main {
+      width:min(100%,50rem); min-width:0;
+      background:var(--paper); padding:clamp(1rem,4vw,2.25rem);
+      border:1px solid #b8ab91; border-radius:1rem;
+      box-shadow:0 .35rem 0 #c9bea7,0 1rem 2rem #4d362916;
+    }
+    header {
+      display:flex;align-items:center;gap:.55rem;
+      font-weight:800;letter-spacing:.03em;
+      padding-bottom:.7rem;border-bottom:2px solid var(--foreground);
+    }
+    header::before {
+      content:"A";display:grid;place-content:center;
+      border:2px solid currentColor;border-radius:.22rem;
+      width:1.4rem;height:1.4rem;
+    }
+    header::after {
+      content:"";flex:1;height:1.125rem;
+      background:linear-gradient(to bottom,#b23919 33.33%,#e54f16 33.33% 66.66%,#f0ab26 66.66%);
+    }
+    h1 {margin:.7rem 0 .8rem; font-size:clamp(1.55rem,4vw,2rem);letter-spacing:-.04em}
+    button,select {
+      font:inherit; color:inherit; background:var(--muted);
+      border:1px solid #a19781; border-radius:.42rem; min-height:44px;
+      padding:.45rem .85rem; cursor:pointer;
+    }
+    button {font-weight:650;flex:1 1 0;box-shadow:0 2px #ad9e85}
+    .btn-primary {background:var(--foreground); color:#fff; border-color:var(--foreground)}
+    button:active:enabled {box-shadow:none;transform:translateY(2px)}
+    button:hover:enabled,select:hover {border-color:#963114}
+    button:disabled {opacity:.5;cursor:default}
+    :focus-visible {outline:3px solid #056a67;outline-offset:3px}
+    .viz-controls {display:flex;gap:.7rem;min-width:0}
+    select {width:100%; max-width:100%}
+    .text-small {font-size:.82rem}
+    .text-muted {color:var(--secondary)}
+    .tabular-nums {font-variant-numeric:tabular-nums}
+    .position,.value {font-weight:700}
+    .panel,.rack,.deck {min-width:0}
+    .rowinfo {font-size:1rem}
+    .lights {
+      background:#2e2c27; color:#fff0cc; border-radius:.5rem;
+      padding:.8rem .35rem .5rem; font-family:ui-monospace,monospace;
+    }
+    #rt-tape .lights .lens {background:#633820;border:1px solid #c48143}
+    #rt-tape .lights .lit .lens {
+      background:#ffb21f; border-color:#ffe196;
+      box-shadow:0 0 .52rem #f37804,inset 0 0 .28rem #f38b00;
+    }
+    .tape {overflow:hidden;background:#e7dcc3;border-radius:.5rem;border:1px solid var(--line)}
+    .sr-only {
+      position:absolute; width:1px; height:1px; padding:0; margin:-1px;
+      overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0;
+    }
+    @media(max-width:440px) {
+      #rt-tape {--font-size-base:14px}
+      button {padding:.4rem .2rem;font-size:.94rem}
+      .viz-controls {gap:.42rem}
+      .text-small {font-size:.76rem}
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header>TURING 01</header>
+  <h1>Paper tape reader</h1>
+<div id="rt-tape">
+  <style>
+    #rt-tape {container-type:inline-size}
+    #rt-tape .rack {display:grid;grid-template-columns: minmax(215px, .9fr) minmax(252px,1.1fr);gap:calc(1.5 * var(--font-size-base));align-items:center}
+    #rt-tape .panel {display:grid;gap:var(--font-size-base)}
+    #rt-tape .lights {display:grid;grid-template-columns:repeat(8,1fr);text-align:center;align-items:center}
+    #rt-tape .lamp {display:grid;justify-items:center;gap:calc(.4 * var(--font-size-base))}
+    #rt-tape .lens {width:calc(1.4 * var(--font-size-base));aspect-ratio:1;border-radius:50%;background:color-mix(in srgb,var(--foreground) 14%,transparent)}
+    #rt-tape .lit .lens {background:var(--viz-series-1);box-shadow:0 0 .55em color-mix(in srgb, var(--viz-series-1) 25%,transparent)}
+    #rt-tape .tape {display:block;width:100%;max-width:320px;justify-self:center}
+    #rt-tape .film {transition:transform 165ms ease-in-out}
+    #rt-tape .rowinfo {display:flex;align-items:center;justify-content:space-between;gap:.5em;flex-wrap:wrap}
+    #rt-tape .deck {display:grid;gap:var(--font-size-base)}
+    #rt-tape .labels {padding-bottom:calc(.4 * var(--font-size-base))}
+    @container (max-width:525px) {
+      #rt-tape .rack {grid-template-columns:1fr;gap:var(--font-size-base)}
+      #rt-tape .tape {max-width:252px}
+    }
+    @media (prefers-reduced-motion: reduce) {#rt-tape .film {transition:none}}
+  </style>
+  <div class="deck">
+    <div class="viz-controls">
+      <select class="form-select" aria-label="Printed program">
+        <option>Transfer</option>
+        <option>Two-state Busy Beaver</option>
+        <option>Byte counter</option>
+      </select>
+    </div>
+    <div class="rack">
+      <svg class="tape" role="img" viewBox="0 0 280 200" aria-label="The fixed reader selects the middle row of the paper">
+        <rect x="25" width="230" height="200" fill="var(--muted)"></rect>
+        <rect x="25" y="80" width="230" height="40" fill="var(--viz-series-1)" opacity=".13"></rect>
+        <g class="film" fill="var(--foreground)"></g>
+        <path d="M10 81H270M10 119H270" fill="none" stroke="var(--viz-series-1)" stroke-width="1.6"></path>
+        <path d="M10 94L19 100L10 106Z M270 94L261 100L270 106Z" fill="var(--viz-series-1)"></path>
+      </svg>
+      <div class="panel">
+        <div class="rowinfo tabular-nums"><span class="position"></span><span class="movement text-muted"></span></div>
+        <div>
+          <div class="rowinfo labels tabular-nums"><span class="cell"></span><span class="value"></span></div>
+          <div class="lights text-small tabular-nums" role="img"></div>
+        </div>
+        <div class="viz-controls">
+          <button type="button" class="btn btn-primary run">Run</button>
+          <button type="button" class="btn step">Step</button>
+          <button type="button" class="btn reset">Reset</button>
+        </div>
+        <div class="totals text-muted text-small tabular-nums"></div>
+      </div>
+    </div>
+    <div class="sr-only" aria-live="polite"></div>
+  </div>
+  <script>
+    (()=>{
+      const root=document.getElementById('rt-tape'), q=x=>root.querySelector(x);
+      const programs=['++[>+++<-]>','>+[<[>-<<<]>[-<+>>>>>]<+<[>->>>]>[-<+<<+>]<]<','+[+]'];
+      const coding=['11000','10100','10010','10001','01100','01010','01001','00110','00101','00011'];
+      const weights=[128,64,32,16,8,4,2,1];
+      const lights=weights.map(weight=>{
+        const lamp=document.createElement('div');
+        lamp.className='lamp';
+        const lens=document.createElement('span');
+        lens.className='lens';
+        lamp.append(lens,document.createTextNode(weight));
+        q('.lights').append(lamp);
+        return lamp;
+      });
+      let text,frames,i,timer=null;
+      function build(src){
+        const values=new Map(), states=[];
+        let dp=0,pos=0,depth=0,dir=1,ops=0;
+        const byte=()=>values.get(dp)||0;
+        while(states.length<2000){
+          const op=src[pos];
+          const mode=op==='E'?'Halted':op==='S'?'Ready':depth?(dir===1?'Search forward':'Search backward'):'Execute';
+          if(depth){
+            depth+=dir*((op==='[')-(op===']'));
+            if(!depth) dir=1;
+          } else if(op!=='S'&&op!=='E'){
+            ops++;
+            if(op==='+'||op==='-') values.set(dp,(byte()+(op==='+'?1:255))%256);
+            if(op==='>'||op==='<')dp+=op==='>'?1:-1;
+            if(op==='['&&!byte())depth=1;
+            if(op===']'&&byte()){depth=1;dir=-1}
+          }
+          states.push({pos,op,mode,dp,val:byte(),ops});
+          if(op==='E')break;
+          pos+=dir;
+        }
+        return states;
+      }
+      function paint(){
+        const f=frames[i];
+        q('.film').style.transform='translateY('+(-40*f.pos)+'px)';
+        q('.position').textContent='Row '+f.pos+'  ·  '+f.op;
+        q('.movement').textContent=f.mode;
+        q('.cell').textContent='Cell '+f.dp;
+        q('.value').textContent='Value '+f.val;
+        lights.forEach((lamp,k)=>lamp.classList.toggle('lit',!!(f.val & weights[k])));
+        const binary=f.val.toString(2).padStart(8,'0');
+        q('.lights').setAttribute('aria-label','Binary lights '+binary);
+        q('.totals').textContent=f.ops+' executed  ·  '+i+' of '+(frames.length-1)+' paper moves';
+        q('.run').textContent=timer!==null?'Pause':i===frames.length-1?'Replay':'Run';
+        q('.step').disabled=i===frames.length-1;
+        if(timer===null)q('.sr-only').textContent=f.mode+', row '+f.pos+', '+f.op+', cell '+f.dp+', value '+f.val;
+      }
+      function stop(){clearInterval(timer);timer=null}
+      function advance(){if(i<frames.length-1)i++;if(i===frames.length-1)stop();paint()}
+      function load(){
+        stop();i=0;
+        text='S'+programs[q('select').selectedIndex]+'E';
+        frames=build(text);
+        const film=q('.film');
+        film.replaceChildren();
+        const put=(tag,attrs)=>{
+          const el=document.createElementNS('http://www.w3.org/2000/svg',tag);
+          Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,v));
+          film.append(el);return el;
+        };
+        Array.from(text).forEach((op,index)=>{
+          const y=100+40*index;
+          const bits='1'+(index%4).toString(2).padStart(2,'0')+coding['S+-><[].,E'.indexOf(op)]+'1';
+          [7.5,12,16,30,34,38,42,46,50.5].forEach((x,k)=>{
+            if(bits[k]==='1')put('rect',{x:(x-29)*4+134,y:y-6,width:12,height:12});
+          });
+          put('text',{x:116,y:y+7,'text-anchor':'middle','font-family':'monospace','font-size':22,'font-weight':500}).textContent=op;
+        });
+        paint();
+      }
+      q('select').onchange=load;
+      q('.run').onclick=()=>{
+        if(timer!==null){stop();paint();return}
+        if(i===frames.length-1)i=0;
+        timer=setInterval(advance,q('select').selectedIndex===0?450:260);
+        paint();
+      };
+      q('.step').onclick=()=>{stop();advance()};
+      q('.reset').onclick=()=>{stop();i=0;paint()};
+      load();
+    })();
+  </script>
+</div>
+</main>
+</body>
+</html>
