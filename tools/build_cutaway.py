@@ -4,16 +4,20 @@ from reportlab.pdfbase import pdfmetrics as fm
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.lib.utils import simpleSplit
 from math import *
+import xml.etree.ElementTree as ET
+from shell import T, BAND, PANELS, SCREW_X, SIDE_HEIGHT, UPPER_IN, LOWER_IN
 import sys
 sys.path.insert(0,'software')
 import paper_tape as pt
 for f,b in [('R','ibm-plex-sans/IBMPlexSans_400Regular'),('B','ibm-plex-sans/IBMPlexSans_700Bold'),('T','space-grotesk/SpaceGrotesk_700Bold'),('M','dm-mono/DMMono_400Regular')]:
  fm.registerFont(TTFont(f,'tools/fonts/'+b+'.ttf'))
 W,H=1440,960
-c=Canvas('docs/Cassette-Cutaway.pdf',pagesize=(W,H))
+c=Canvas('docs/Cassette-Cutaway.pdf',pagesize=(W,H),invariant=True)
 c.setTitle('TURING 01  /  Cutaway of a paper-tape computer')
 c.setAuthor('Paper tape workshop')
 ink='#242B2B';mid='#52605C';g='#88958C';brown='#886A4D';br='#AE8A61';cr='#F6E9CC';iv='#FFFAEB';bkg='#FBF6E9';red='#B23919';o='#E54F16';gold='#F0AB26';te='#056A67';t2='#57ABA3';pal='#D7ECE3';tau='#D1C7AF';rule='#C5B9A0';grey='#7C8783';blue='#374950'
+walnut='#724128';espresso='#282422';brass='#CBA269';black='#19181A'
+front_screws=(SCREW_X,490-SCREW_X)
 def style(fill,edge,lw):
  if fill:c.setFillColor(hx(fill))
  if edge:c.setStrokeColor(hx(edge));c.setLineWidth(lw)
@@ -42,8 +46,8 @@ def arrow(x,y,xx,yy,col=ink,th=1.6,sz=7,shaft=True):
  a=atan2(yy-y,xx-x);d=cos(a)*sz;e=sin(a)*sz
  if shaft:line(x,y,xx-d*.6,yy-e*.6,col,th)
  poly([(xx,yy),(xx-d-.44*e,yy-e+.44*d),(xx-d+.44*e,yy-e-.44*d)],col,None)
-def screw(x,y,r=3,col=ink):
- dot(x,y,r,'#A49782',col,.5);dot(x-.15,y+.3,r*.8,'#F3E8D2',col,.25)
+def screw(x,y,r=3,col=ink,head='#F3E8D2'):
+ dot(x,y,r,'#A49782',col,.5);dot(x-.15,y+.3,r*.8,head,col,.25)
  for a in [pi/7,pi/7+pi/2]:
   u=cos(a)*r*.57;v=sin(a)*r*.57
   line(x-u,y-v,x+u,y+v,col,r*.23)
@@ -70,22 +74,19 @@ def coil(x,lo,hi):
  line(x,lo,x,a,ink,.8);line(x,b,x,hi,ink,.8)
  wire([(x,a)]+[(x+(-1)**i*2.4,a+(b-a)*(i+.5)/17) for i in range(17)]+[(x,b)],mid,.85)
 def shell():
- rect(1.8,-3,488,300,15,'#C7BBA2')
- rect(0,0,490,300,15,'#E3CAA0',ink,1.5)
- rect(2,2,486,296,14,None,iv,1.4)
- rect(4.4,4.4,481.2,291.2,11,None,br,.55)
- rect(8,8,474,284,10,'#B19872',ink,.85)
- rect(10,11,470,278,9,'#E8DFC9',mid,.7)
- rect(12,13,466,274,8,'#F0E8D6',iv,.8)
+ rect(1.8,-3,490,300,0,'#C7BBA2')
+ rect(0,0,490,300,0,walnut,ink,1)
+ rect(T,13,490-2*T,SIDE_HEIGHT,0,'#F0E8D6',brown,.7)
+ rect(0,0,490,13,0,black,ink,.5)
  for i in range(13):
   x=18+i*37.4
   for j in range(8):
    y=19+j*37.4
    line(x-1,y,x+1,y,'#B2A892',.35);line(x,y-1,x,y+1,'#B2A892',.35)
- for x in [14,476]:
-  for y in [14,286]:
-   dot(x,y,8,'#EBD7B4',brown,.55);screw(x,y,4)
- rect(18,4.5,454,8.5,1,'#D4B587',brown,.4)
+ for x in front_screws:
+  for y,h,pilot in [(13,58,22),(300-T-60,60,288)]:
+   rect(x-6.35,y,12.7,h,0,'#EBD7B4',brown,.55)
+   dot(x,pilot,1.2,brown,ink,.25)
 def motor(x,y,r=21):
  rect(x-r,y-r,2*r,2*r,4,mid,ink,.7)
  rect(x-r+1.8,y-r+1.8,2*r-3.6,2*r-3.6,3,'#A8ABA2',ink,.55)
@@ -273,7 +274,7 @@ def front():
  arrow(53,108,108,108,o,4.3,17)
  text(126,101,'PAPER PATH',17.6,'M',red)
  text(283,101,'Leave 1 m blank at each end. Step 8 mm right per command. On a backward jump, reverse all three motors.',18.7,'R',ink)
- footer('CONCEPT    /    490 × 300 mm FACE    /    Ø118 mm REELS','NEAR SUPPORTS AND REEL FLANGES CUT AWAY FOR CLARITY')
+ footer('WALNUT SHELL    /    490 × 300 mm FACE    /    Ø118 mm REELS','NEAR SUPPORTS AND REEL FLANGES CUT AWAY FOR CLARITY')
  c.showPage()
 snippet=pt.DEMOS['bb2'][7:16][::-1]
 front()
@@ -311,14 +312,16 @@ def optics():
  arrow(1277,737,1362,737,o,3.2,13)
  start(230,104,5.0)
  # Front shell and aperture
- for a,b in [(35,63),(83,122)]:
-  rect(0,a,5.6,b-a,0,'#DDC198',ink,.4)
+ for a,b in [(35,64),(82,122)]:
+  rect(0,a,T,b-a,0,'#DDC198',ink,.4)
   for y in range(a+2,b-1,3):
-   line(.2,y-1.5,5.45,y+1.5,br,.2)
-  rect(-2,a,2,b-a,0,'#E7D3AE',mid,.35)
- for a in [63,82]:rect(-3,a,8,1,0,ink)
- rect(5.6,58,2.03,30,.1,'#C1E3DA',te,.23)
- for y in [65,76,78]:line(5.9,y,7.43,y+2,iv,.32)
+   line(.2,y-1.5,T-.2,y+1.5,br,.2)
+  line(0,a,0,b,walnut,.52)
+ for a,b in [(35,64),(82,92)]:rect(-.13,a,.13,b-a,0,espresso)
+ rect(-.28,101,.28,21,0,cr)
+ for a in [62,82]:rect(-1.44,a,1.44,2,0,espresso,brass,.22)
+ rect(T,58,2.03,30,.1,'#C1E3DA',te,.23)
+ for y in [65,76,78]:line(T+.3,y,T+1.83,y+2,iv,.32)
  # Eye looking through transparent bezel
  def eye(x,y):
   p=c.beginPath();p.moveTo(x-9,y);p.curveTo(x-3,y+6.7,x+4,y+6.7,x+10,y);p.curveTo(x+4,y-6.7,x-3,y-6.7,x-9,y)
@@ -433,14 +436,13 @@ def optics():
  text(1368,299,'8 mm pitch',16,'M',mid,'r')
  # Lower explanation
  text(51,229,'VIEW THROUGH THE FRONT SLIT',16,'M',mid)
- rect(50,114,419,92,12,'#E1C79F',brown,1.6)
- for y in range(119,204,5):line(61,y,458,y,'#B89B74',.75)
- rect(66,132,386,56,10,ink,brown,1.4)
+ rect(50,114,419,92,0,espresso)
+ rect(66,132,386,56,10,black,brass,1.4)
  rect(72,138,374,44,6,iv,br,1.25)
  for ix,ch in enumerate(snippet):glyph(259+(ix-4)*39.6,160,ch,5.35)
  for x in [241.5,276.5]:line(x,139,x,181,red,3)
  text(511,228,'One mirror, one turn',22,'T')
- assert para(511,198,395,'The pivoting mirror sends light from the symbol out through the slit. Aim two white LED modules at the strip through frosted offcuts. The red cursor sits just above the paper.',18.5,24)<=5
+ assert para(511,198,395,'Set the mirror pivot 52.7 mm behind the front and 72.7 mm above the base bottom. Light the paper with two white LED modules through frosted offcuts. Keep the red cursor just above the paper.',18.5,24)<=5
  text(952,228,'One command, two views',22,'T')
  assert para(952,198,434,'Measure from the front edge of the strip. Center the symbols at 10 mm and the nine code lanes at 18 to 50 mm, spaced 4 mm apart. Update the print template and reader to match.',18.5,24)<=5
  footer('FRONT-SURFACE GLASS    /    100 × 17 × 1.9 mm','BRIDGE    /    128 × 10 × 2 mm    /    PRINTED SIDE UP')
@@ -462,14 +464,15 @@ def motor_profile(z,y):
  for a in range(3):wire([(z+36+a,y+21),(z+36+a,y+28+a),(z+29,y+28+a)],(te,brown,red)[a],.44)
 def body():
  hull=[(0,0),(0,300),(180,300),(180,88),(220,88),(220,0)]
- poly(hull,'#DAC197',ink,.78)
- poly([(5.6,13),(5.6,294.4),(174.4,294.4),(174.4,82.4),(214.4,82.4),(214.4,13)],'#EFE4C9',brown,.65)
- line(6,293,173,293,iv,.6)
+ poly(hull,walnut,ink,.78)
+ poly([(T,13),(T,300-T),(UPPER_IN,300-T),(UPPER_IN,88-T),
+       (LOWER_IN,88-T),(LOWER_IN,13)],'#EFE4C9',brown,.65)
+ line(T+1,299-T,UPPER_IN-1,299-T,iv,.6)
  # at reel
  rect(-1.5,118,6.5,146,.5,ink,ink,.6)
  rect(.2,120,2.6,142,.4,'#C0B28F',ink,.35)
- rect(0,126,5.6,130,.4,'#7A8780',ink,.3);rect(5.6,116,3,150,.4,'#4B5F60',ink,.28)
- for y in [140,146,218,240]:line(.15,y,5.62,y+5,'#DBECDB',.4)
+ rect(0,126,T,130,.4,'#7A8780',ink,.3);rect(T,116,3.175,150,.4,'#4B5F60',ink,.28)
+ for y in [140,146,218,240]:line(.15,y,T,y+5,'#DBECDB',.4)
  rect(-3,246,7.5,1,0,brown)
  for i in range(13):
   for y in [8,266]:line(.25,y+1.84*i,4,y+1.84*i,'#947851',.36)
@@ -502,8 +505,8 @@ def body():
  
  # feed away from edge
  feed_details()
- rect(0,0,220,13,.7,'#C5A375',brown,.5)
- line(2,11,218,11,iv,.65)
+ rect(0,0,220,13,0,black,ink,.5)
+ line(2,11,218,11,mid,.4)
  text(74,112.8,'Paper drive below',7.3,'B',ink,'c')
  arrow(74,107,74,91,mid,.5,4)
  # main width dimension
@@ -580,7 +583,7 @@ def depth():
  line(563,331,1390,331,rule,1)
  text(563,294,'Allow for the bracket feet',23.5,'T')
  text(994,294,'Set the shaft height',23.5,'T')
- n=para(564,257,385,'The 53.5 mm feet end about 5 mm from the upper rear wall and 6 mm from the lower wall. Keep mounting blocks and wires out of these gaps. The lower rear cover comes off for service.',19.2,25)
+ n=para(564,257,385,f'The 53.5 mm feet leave {UPPER_IN-169.5:.2f} mm at the upper back and {LOWER_IN-208.5:.2f} mm at the lower cover. The inner walls sit at depths {UPPER_IN:g} and {LOWER_IN:g} mm. Keep wires and cleats clear. Leave the cover removable.',19.2,25)
  p=para(995,257,391,'Measure from the mounting surface to the shaft center. Subtract that from 32 mm and fit one shim. The drawing shows 1.75 mm under the bracket. Check alignment before tightening.',19.2,25)
  assert max(n,p)<7,(n,p)
  line(564,131,1390,131,rule,1)
@@ -588,73 +591,102 @@ def depth():
  footer('180 mm UPPER BODY    /    40 mm REAR STEP    /    220 mm BASE','MOTOR BODY ALLOWANCE    /    42 × 42 × 40 mm')
  c.showPage()
 depth()
+def decals():
+ # Reuse the actual 1:1 path outlines from the assembly, including the dial scale.
+ # The SVG generator uses M followed by straight segments and Z on each ring.
+ art=ET.parse('docs/assembly/Turing-01-Walnut.svg')
+ for layer in art.findall('{http://www.w3.org/2000/svg}path'):
+  path=c.beginPath()
+  for ring in layer.get('d').strip('Z').split('Z'):
+   for i,point in enumerate(ring.removeprefix('M').split()):
+    x,y=map(float,point.split(','))
+    (path.lineTo if i else path.moveTo)(x,300-y)
+   path.close()
+  c.setFillColor(hx(layer.get('fill')))
+  c.drawPath(path,fill=1,stroke=0,fillMode=0)
+
 def panel():
- head('04','The removable shell','PANEL LAYOUT')
- text(1390,815,'All sizes in mm   /   Allow for the saw cut',18,'R',mid,'r')
- start(78,251,1.70)
- rect(1,-2,490,300,11,'#C2AA83')
- rect(0,0,490,300,10,'#E4C99F',ink,1.3)
- rect(3,3,484,294,9,None,iv,.8)
- for y in range(8,296,4):
-  line(7,y,483,y,'#BF9F72',.4)
- rect(17,101,456,180,7,iv,brown,.85)
- for k,col in enumerate([gold,o,red]):rect(17,155+23*k,456,23,0,col)
- rect(29,237,23,23,2,None,ink,1.6)
- text(40.5,241.4,'A',19,'T',ink,'c')
- text(61,260,'TURING',16,'T')
- text(455,254,'01',16,'T',ink,'r')
- line(136,265,422,265,ink,.65)
- rect(63,126,364,130,65,'#423E35',ink,1.35)
- rect(66,129,358,124,62,None,'#887C6A',.62)
- for X,ph in [(133,0),(357,pi/6)]:
-  dot(X,191,59,'#5C584B',ink,.5)
-  dot(X,191,57.3,'#C2AE8B',iv,.5)
-  dot(X,191,30,'#B29A78',brown,.68)
-  dot(X,191,15.1,mid,ink,.8);dot(X,191,9.5,ink);dot(X,191,4.2,'#AEB4A5',iv,.61)
-  for n in range(6):
-   a=n*pi/3+ph
-   dot(X+44.5*cos(a),191+44.5*sin(a),9.6,'#595046',ink,.74)
- rect(197,157,96,21,3,ink,brown,.5)
+ head('04','The walnut enclosure','PANEL LAYOUT')
+ text(1390,815,'All sizes in mm   /   Measure stock and allow for the saw kerf',18,'R',mid,'r')
+ start(78,278,1.50)
+ rect(1.7,-2,490,300,0,'#C2AA83')
+ rect(0,0,490,300,0,walnut,ink,1)
+ for i in range(1,143):
+  y=13+2*i
+  grain=[(x,y+.45*sin(x*.021+i*.32)+.3*cos(x*.041+i*.24)) for x in range(1,490,4)]
+  wire(grain,['#91583A','#5C301F','#824828'][i%3],.25+.15*sin(i))
+ rect(0,0,490,13,0,black,ink,.5)
+ decals()
+ rect(59.33,122.33,371.34,137.34,68.67,brass)
+ rect(59.9,122.9,370.2,136.2,68.1,black)
+ rect(63,126,364,130,65,'#342C26',espresso,.5)
+ for X,ph in [(133,30),(357,30+degrees(.34))]:
+  dot(X,191,59,'#DEC59A',black,.6)
+  dot(X,191,56.5,None,brown,.55)
+  dot(X,191,19.5,None,brown,.6)
+  dot(X,191,2.8,black)
+  for n,op in enumerate('[>+<-]'):
+   a=radians(ph-60*n)
+   dot(X+44.5*cos(a),191+44.5*sin(a),9.6,'#594635',walnut,.5)
+   start(X,191);c.rotate(ph-60*n)
+   rect(-7.1,37.4,14.2,14.2,2.6,'#B4976F')
+   glyph(0,44.5,op,1.52,cr)
+   end()
+ rect(197,157,96,21,3,black,brown,.5)
  for i in range(8):
   X=206.5+11*i
   dot(X,167.5,3.5,('#765539' if i<7 else gold),br,.7)
   text(X,160,str(128>>i),2.8,'M',iv,'c')
- for x in (12,478):
-  for y in (22,288):screw(x,y,4)
+ for x in front_screws:
+  for y in (22,288):screw(x,y,4.3,head=brass)
  # Openings and mounting datums
- rect(209,64,72,18,3,ink,brown,1.2)
- rect(210,65.4,70,15.2,1.7,iv)
+ rect(207,62,76,22,5,black,brass,.7)
+ rect(209,64,72,18,3,iv)
  for ix,ch in enumerate(snippet):glyph(245+7.7*(ix-4),73,ch,1.2)
  for X in [241.5,248.5]:line(X,65.5,X,80.5,red,.64)
- for n,(x,tag) in enumerate([(75,'RUN'),(97,'PAUSE'),(119,'STEP'),(141,'RESET')]):
-  dot(x,37,9.25,ink);dot(x,37,7.7,'#742820',iv,.52);dot(x,38,5.7,'#913827',brown,.32)
-  text(x,20,tag,4.1,'M',ink,'c')
- for q in range(-40,221,13):
-  a=radians(q)
-  line(371+14*cos(a),37+14*sin(a),371+17*cos(a),37+17*sin(a),ink,.6)
- dot(371,37,11,'#BCC0B3',ink,.67);line(371,37,376,46,ink,.96)
- text(371,17.3,'SPEED',4.5,'M',ink,'c')
+ for n,x in enumerate((75,97,119,141)):
+  dot(x,37,9.65,black);dot(x,37,8.5,None,brass,.55)
+  dot(x,37,7.5,'#BF311B' if n==3 else '#4A3E37')
+  if n in (0,2):
+   a=x-(.9 if n==2 else 0)
+   poly([(a-2,34),(a+3,37),(a-2,40)],cr)
+  if n==1:
+   for a in [x-2.5,x+.75]:rect(a,34.35,1.75,5.3,0,cr)
+  if n==2:rect(x+2.65,34,1.05,6,0,cr)
+  if n==3:rect(x-2.5,34.5,5,5,0,cr)
+ dot(371,37,11,black,mid,.5);line(371,37,375.6,45.5,cr,1.2)
  dim(0,314,490,314,'490',1,8)
  dim(-9,0,-9,300,'300',1,8)
  for X,Y,V in [(36,194,1),(297,73,2),(52,37,3)]:bubble(X,Y,V,8,ink)
  end()
- tx=963
- text(tx,747,'Birch shell cut list',25,'T')
- text(tx,719,'One 2 × 4 ft sheet, modeled at 5.6 mm',17,'R',mid)
- for k,(label,value) in enumerate([('Front','490 × 287'),('Upper back','490 × 212'),('Lower back','490 × 75'),('Step return','490 × 40'),('Top','490 × 168.8'),('Sides, two blanks','208.8 × 281.4')]):
-  Y=677-34*k
-  line(tx,Y+22,1390,Y+22,rule,.75)
-  text(tx,Y,label,17.7,'B');text(1388,Y,value,17.5,'M',te,'r')
- line(tx,495,1390,495,rule,.75)
- assert para(tx,465,420,'Remove a 40 × 212 rectangle from the upper rear corner of each side. Screw the lower back to short cleats for service access.',18,23)<=4
- text(tx,360,'Base and reference points',22,'T')
- assert para(tx,331,420,'Use the thicker stock for the 490 × 220 base. Set the deck 13 mm above the bottom. Adjust for actual sheet thickness. Measure centers from the lower left of the assembled case.',18,22.8)<=5
+ text(78,247,f'BRASS SCREWS    /    X = {SCREW_X:g} AND {490-SCREW_X:g}    /    HEIGHTS 22 AND 288',14.5,'M',mid)
+ tx=854
+ text(tx,747,'Walnut plywood cut list',25,'T')
+ text(tx,717,f'One 2 × 4 ft sheet at {T:g} mm. First dimension follows the grain.',17,'R',mid)
+ for x,title,align in [(tx,'Part','l'),(1120,'Saw blank','r'),(1282,'Finished','r'),(1390,'Band edges','r')]:
+  text(x,680,title,16.5,'B',mid,align)
+ for k,(key,label) in enumerate([('front','Front'),('upper','Upper back'),('lower','Lower back'),
+                                 ('return','Step return'),('lid','Lid'),('left','Sides × 2')]):
+  part=PANELS[key]
+  w,h=part.blank
+  Y=649-31*k
+  line(tx,Y+21,1390,Y+21,rule,.75)
+  text(tx,Y,label,16.5,'B')
+  text(1120,Y,f'{w:g} × {h:g}',15.3,'M',te,'r')
+  text(1282,Y,f'{part.length:g} × {part.cross:g}',15.3,'M',ink,'r')
+  text(1390,Y,{3:'L, R, top',2:'L, R',0:'None'}[part.bands],16,'R',mid,'r')
+ line(tx,482,1390,482,rule,.75)
+ text(tx,450,'Band the exposed edges',21,'T')
+ assert para(tx,424,536,f'Allow {BAND:.2f} mm per banded edge. Fit left and right ends first, then the top where shown. Measure a bonded sample and adjust saw sizes to keep finished dimensions.',17,21)<=3
+ assert para(tx,350,536,'Mirror the sides. Cut a 40 deep × 212 high notch from each upper rear corner. Screw the lower back to short cleats for service access.',17,21)<=3
+ text(tx,295,'Base and reference points',21,'T')
+ assert para(tx,269,536,'Cut a 490 × 220 poplar base. Set the deck top 13 above the bottom. Measure all centers from the lower left of the assembled case.',17,21)<=2
  line(49,224,1390,224,rule,1.3)
  for j,(title,txt) in enumerate([('Reel window','Cut a 364 × 130 rounded opening at (245, 191). Fit a 390 × 150 smoke panel behind it. Keep the viewing area clear of glue.'),('Instruction slit','Center the 72 × 18 slit at (245, 73). Back it with 100 × 30 clear acrylic. The 128 × 10 cursor bridge sits in the arms behind it.'),('Optional controls','Drill four 16 mm holes at height 37 and x = 75, 97, 119, 141. Fit the dial at (371, 37). Verify the encoder bushing before drilling.')]):
   X=50+j*454
   bubble(X+14,188,j+1,14.3,ink);text(X+36,181,title,21.6,'T')
   assert para(X,151,422,txt,17.2,21.5)<=4
- footer('ASSEMBLY STUDY    /    CHECK FIT BEFORE CUTTING','DECORATIVE COLORS SHOWN    /    FINISH SUPPLIES EXCLUDED')
+ footer('SATIN WALNUT    /    BLACK BASE EDGE    /    TWO VINYL DECALS','CHECK THE FIT BEFORE CUTTING    /    SEE CUT-LIST.CSV')
  c.showPage()
 panel()
 c.save()

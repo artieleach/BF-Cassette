@@ -5,7 +5,7 @@ part="assembly"; // [assembly,tray,arm]
 angle=45; // [43:0.25:47] Tilt in preview. Aim at 45 degrees.
 $fn=64;
 pivot=4; // height in the tray as printed
-wall=5.6; // effective front panel thickness
+wall=5.16; // walnut plywood face, banding is confined to outer edges
 d0=53-(pivot-3.6)/sqrt(2);
 h0=73-(pivot-3.6)/sqrt(2);
 module tray(){
@@ -28,7 +28,7 @@ module arm(){
  // Local x=depth, y=height relative to the pivot. Export with a flat side down.
  dx=wall-d0;
  difference(){
-  linear_extrude(4.5)
+  linear_extrude(height=4.5, convexity=2)
    polygon([[dx,-18.3],[10,-18.3],[10,-17.1],[-5.5,-17.1],[-5.5,-14.7],
             [10,-14.7],[10,6],[5,11],[dx,11]]);
   translate([0,0,-.5]) cylinder(h=6,d=3.5);

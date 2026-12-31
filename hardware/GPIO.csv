@@ -1,0 +1,41 @@
+Pin,BCM,Function,Direction,Notes
+1,,3V3,Power,Covered by PowerBlock
+2,,5V,Power,Switched Pi supply from PowerBlock
+3,2,SDA1,I/O,Optional PCF8574 via underside pad
+4,,5V,Power,Switched Pi supply from PowerBlock
+5,3,SCL1,Out,Optional PCF8574 via underside pad
+6,,GND,Ground,PowerBlock return
+7,4,Unused,Free,Covered by PowerBlock
+8,14,Unused,Free,Covered by PowerBlock
+9,,GND,Ground,PowerBlock return
+10,15,Unused,Free,Covered by PowerBlock
+11,17,Status,Out,PowerBlock S2
+12,18,Shutdown,In,PowerBlock S1
+13,27,Left STEP,Out,M1 reel
+14,,GND,Ground,Common logic return
+15,22,Enable,Out,Active low with 10 kΩ pull-up to 3V3
+16,23,Feed DIR,Out,M2 feed
+17,,3V3,Power,Logic supply and pull-ups
+18,24,Feed STEP,Out,M2 feed
+19,10,Right low,In,Right roller lower sensor
+20,,GND,Ground,Common logic return
+21,9,Right high,In,Right roller upper sensor
+22,25,Left DIR,Out,M1 reel
+23,11,Right DIR,Out,M3 reel
+24,8,Left low,In,Left roller lower sensor
+25,,GND,Ground,Common logic return
+26,7,Left high,In,Left roller upper sensor
+27,0,ID_SD,Reserved,Leave free for EEPROM
+28,1,ID_SC,Reserved,Leave free for EEPROM
+29,5,LED 128,Out,Byte bit 7
+30,,GND,Ground,Common logic return
+31,6,LED 64,Out,Byte bit 6
+32,12,Right STEP,Out,M3 reel
+33,13,LED 32,Out,Byte bit 5
+34,,GND,Ground,Common logic return
+35,19,LED 16,Out,Byte bit 4
+36,16,LED 4,Out,Byte bit 2
+37,26,LED 8,Out,Byte bit 3
+38,20,LED 2,Out,Byte bit 1
+39,,GND,Ground,Common logic return
+40,21,LED 1,Out,Byte bit 0

@@ -12,11 +12,18 @@ Bitmap export needs Pillow. No network access. GPIO is opt-in via --leds or --dr
 With --drive, read the build guide first. An active-low enable line with a
 hardware pull-up, a current-limited stepper driver and calibrated steps per
 8 mm row are required. Space moves one row. G runs. P pauses after the
-current move. Q exits. Keep a separate motor power cutoff at hand.
+current move. Q exits. Keep the motor cutoff in reach. The PowerBlock
+service owns BCM 17 (status) and 18 (shutdown). Its status LED connects
+to the PowerBlock, independently of the eight byte LEDs.
 """
 import argparse
 import time
 from pathlib import Path
+
+# BCM numbering. The reader only drives the feed motor on the bench.
+POWERBLOCK_PINS = frozenset((17, 18))
+BENCH_DRIVE = (24, 23, 22, 32)  # STEP, DIR, active-low EN, pulses per row
+BYTE_PINS = (5, 6, 13, 19, 26, 16, 20, 21)
 
 DEMOS = {
     "transfer": "++[>+++<-]>",
@@ -400,9 +407,10 @@ def main():
     inputs.add_argument('--camera', type=int, help="Hand feed under a desktop OpenCV camera")
     p.add_argument('--trace', action='store_true', help="Show each simulated row")
     p.add_argument('--bitmap', type=Path, help="Export a new 384-dot thermal PNG instead of executing")
-    p.add_argument('--leds', type=int, nargs=8, metavar='BCM', help="Optional camera-mode GPIO pins, MSB first")
+    p.add_argument('--leds', type=int, nargs=8, metavar='BCM',
+                   help="Optional byte LEDs, MSB first. The bench uses BCM " + ' '.join(map(str, BYTE_PINS)))
     p.add_argument('--drive', nargs=4, type=int, metavar=('STEP','DIR','EN','PULSES'),
-                   help="Opt-in motor mode. Three BCM pins and pulses per 8 mm. See wiring guide.")
+                   help="Opt-in feed motor. The bench uses --drive " + ' '.join(map(str, BENCH_DRIVE)))
     p.add_argument('--reverse', action='store_true', help="Invert DIR for a reversed motor installation")
     a = p.parse_args()
     try:
@@ -412,6 +420,9 @@ def main():
             if a.trace or a.bitmap:
                 p.error("Use --trace and --bitmap only with a simulated program")
             pins = (a.leds or []) + (a.drive[:3] if a.drive else [])
+            if POWERBLOCK_PINS.intersection(pins):
+                p.error("PowerBlock reserves BCM 17 (status) and 18 (shutdown). "
+                        "Use BCM 24 for the bench feed STEP signal.")
             if len(set(pins)) != len(pins) or not all(2 <= n <= 27 for n in pins):
                 p.error("Provide distinct available BCM GPIO numbers between 2 and 27")
             if a.drive and not 10 <= a.drive[3] <= 256:

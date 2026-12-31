@@ -1,15 +1,49 @@
-import cv2, numpy as np, fitz, io, os
+import cv2, numpy as np, fitz, io, os, csv
 from unittest.mock import patch
-from contextlib import redirect_stdout
+from contextlib import redirect_stderr, redirect_stdout
 from gpiozero import Device
 from gpiozero.pins.mock import MockFactory
 import sys
 sys.path.insert(0, "software")
 import paper_tape as p
 Device.pin_factory=MockFactory()
-ms=[17,23,22,32]
-pins=[5,6,13,19,26,16,20,21]
+ms=list(p.BENCH_DRIVE)
+pins=list(p.BYTE_PINS)
+assert ms==[24,23,22,32] and pins==[5,6,13,19,26,16,20,21]
+with open("hardware/GPIO.csv",encoding="utf-8-sig",newline="") as f:
+ bcm={row['Function']:int(row['BCM']) for row in csv.DictReader(f) if row['BCM']}
+assert [bcm[k] for k in ('Feed STEP','Feed DIR','Enable')]==ms[:3]
+assert [bcm[f'LED {128 >> bit}'] for bit in range(8)]==pins
+assert {bcm['Status'],bcm['Shutdown']}==p.POWERBLOCK_PINS
+step,direction,enable,_=ms
 source=fitz.open("docs/bench/Brainfuck-Tape-Kit.pdf")
+assert '--drive 24 23 22 32' in source[3].get_text()
+assert '--leds 5 6 13 19 26 16 20 21' in source[0].get_text()
+
+# Reject PowerBlock conflicts before opening the camera or GPIO devices.
+def run_cli(drive,leds):
+ args=['paper_tape.py','--camera','0','--drive',*map(str,drive),'--leds',*map(str,leds)]
+ with patch.object(sys,'argv',args):
+  p.main()
+
+with patch.object(p,'camera') as camera:
+ for reserved in (17,18):
+  for index in range(3+len(pins)):
+   bad=ms[:3]+pins
+   bad[index]=reserved
+   err=io.StringIO()
+   try:
+    with redirect_stderr(err):
+     run_cli(bad[:3]+[32],bad[3:])
+    raise AssertionError('Accepted reserved BCM pin')
+   except SystemExit as failure:
+    assert failure.code==2 and 'PowerBlock' in err.getvalue()
+ camera.assert_not_called()
+ # A pulse count is not a GPIO number.
+ for count in (17,18,32):
+  run_cli(ms[:3]+[count],pins)
+  camera.assert_called_with(0,pins,ms[:3]+[count],False)
+print("PASS PowerBlock GPIO reservations and bench guide")
 def raster(i):
  z=source[i].get_pixmap(matrix=fitz.Matrix(25.4/9,25.4/9),colorspace=fitz.csGRAY)
  return np.frombuffer(z.samples,dtype=np.uint8).reshape(z.height,z.width)
@@ -30,12 +64,12 @@ class Cam:
   return True, cv2.cvtColor(frame,cv2.COLOR_GRAY2BGR)
  def wait(self,ms):
   if self.tick==3:return ord("g")
-  if self.tick>3 and Device.pin_factory.pin(22).state:return ord('q')
+  if self.tick>3 and Device.pin_factory.pin(enable).state:return ord('q')
   return -1
  def pulse(self,t):
-  if Device.pin_factory.pin(17).state:
-   assert not Device.pin_factory.pin(22).state
-   sign=1 if Device.pin_factory.pin(23).state!=self.rev else -1
+  if Device.pin_factory.pin(step).state:
+   assert not Device.pin_factory.pin(enable).state
+   sign=1 if Device.pin_factory.pin(direction).state!=self.rev else -1
    self.feed.append(sign)
    if not self.jam:self.current+=sign/self.k
  def release(self): pass
