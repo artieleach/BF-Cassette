@@ -53,7 +53,7 @@ export function createFace({meshes,canvas,camera,pick,update,activate,enabled,cl
     if(m?.faceKey) return m.faceKey;
     // A tap on the wood next to a small key still counts. Assign the
     // nearest centre so neighbouring keys never have ambiguous hit areas.
-    if(m && !m.userData.part.startsWith('Removable face')) return null;
+    if(m && !/^Removable (face|front) · /.test(m.userData.part)) return null;
     const rect=canvas.getBoundingClientRect();
     let radius=e.pointerType==='touch'?21:12, best=null;
     for(let i=0;i<switches.length;i++){

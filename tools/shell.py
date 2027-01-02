@@ -37,7 +37,7 @@ class Panel(NamedTuple):
         return (self.blank[1],)*2 + ((self.length,) if self.bands == 3 else ())
 
 
-# Two crosscuts along the 48-inch grain, then rip the pieces from each bay.
+# Crosscut two lengths from the 48-inch sheet, then rip each group.
 second = SAW_WIDTH+KERF
 side_start = LID + STEP-DECK-BAND + DEPTH-BODY + 3*KERF
 PANELS = {
@@ -61,7 +61,7 @@ def export(path):
             note = {
                 'front': 'Mark apertures from finished edges. Add 13 mm to heights from panel bottom for case coordinates.',
                 'upper': 'Utility face inside. Keep both rear brackets clear.',
-                'lower': '100 × 34 opening at case x 333, height 48. Radius 4. Keep cover removable.',
+                'lower': '100 × 34 opening, R4. Viewed from the back, center 157 from finished left and 35 from bottom (case x 333, height 48).',
                 'return': 'Walnut faces up. Fits between upper back inner plane and service cover inner plane.',
                 'lid': 'Walnut faces up. Fit between the front and upper back.',
                 'left': 'Walnut face up, front at right. Remove 40 × 212 from upper left.',

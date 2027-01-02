@@ -5,6 +5,7 @@ import manifold3d as mf
 from shapely.geometry import Point
 import case
 from build import model
+import shell
 
 parts = model()
 solids = []
@@ -16,6 +17,42 @@ for layer, name, mat, mesh in parts:
                                 tri_verts=np.array(mesh.faces, np.uint32)))
     assert solid.status() == mf.Error.NoError, (name,solid.status())
     solids.append(solid)
+
+# Each cut-list blank is a separate solid. Include butt-jointed strips in
+# the finished dimensions, and check the actual positions of the wall mounts.
+cabinet = [(name,mat,m) for _,name,mat,m in parts if mat in ('walnutPly','walnutEdge')]
+assert len(cabinet)==20
+for key, spec in shell.PANELS.items():
+    objects = [(mat,m) for name,mat,m in cabinet if name.startswith(spec.name+' ·')]
+    blank, = [m for mat,m in objects if mat=='walnutPly']
+    edges = [m for mat,m in objects if mat=='walnutEdge']
+    assert len(edges)==spec.bands
+    axes = ([1,2,0] if key in ('left','right') else
+            [0,1,2] if key in ('lid','return') else [0,2,1])
+    assert np.allclose(blank.extents[axes],(*spec.blank,shell.T)), key
+    if not spec.bands:
+        assert np.isclose(blank.volume,shell.T*(spec.length*spec.cross-40*212))
+    for m, length in zip(edges,spec.strips):
+        assert np.allclose(sorted(m.extents),(shell.BAND,shell.T,length))
+    bb = np.array([m.bounds for _,m in objects])
+    full = bb[:,1].max(axis=0)-bb[:,0].min(axis=0)
+    assert np.allclose(full[axes], (spec.length,spec.cross,shell.T)), key
+shell_points = np.vstack([m.bounds for _,_,m in cabinet])
+assert np.allclose([shell_points.min(axis=0),shell_points.max(axis=0)],[[0,0,13],[490,220,300]])
+
+def mounted(suffix, end, depth, count):
+    matches = [m for _,name,_,m in parts if name.endswith(suffix)]
+    assert len(matches)==count, suffix
+    assert all(abs(m.bounds[end,1]-depth)<.0001 for m in matches), suffix
+
+for suffix, count in [('printed mirror arm',2), ('· collar',4),
+                      ('PCF8574 · mounting pads',1), ('390 × 150',1), ('100 × 30',1)]:
+    mounted(suffix, 0, shell.T, count)
+for suffix,count in [('Display standoff',2),('· standoffs',4), ('· shelf cleat',2),
+                     ('Camera cantilever rails',1),('Camera rear angle brackets',1)]:
+    mounted(suffix, 1, shell.UPPER_IN, count)
+feet = [m.bounds[1,1] for _,name,_,m in parts if name.endswith('Slotted motor bracket')]
+assert np.allclose(sorted(feet),[169.5,169.5,208.5])
 
 # The full-size artwork reaches under the bezels, while the model trims the
 # occluded patches so the controls seat directly against the removable face.

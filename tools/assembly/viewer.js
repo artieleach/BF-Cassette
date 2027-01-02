@@ -34,6 +34,8 @@ const views = {
     'The paper runs under the fixed guides and over both spring rollers. The pinch drive on the left of the reader advances it 8 mm per command.'],
   'Exterior': [[], [.44,-1,.235], 'Satin walnut enclosure',
     'The 5.16 mm walnut plywood has matching iron-on edges. Press the keys to run the tape, drag the speed dial or shift-click to inspect a control.'],
+  'Edging': [[], [.78,-1,.68], 'Walnut edge banding',
+    'The front has two end strips and a continuous top strip. The lid has two end strips. Measure the thickness of a bonded sample before using the 0.50 mm allowance.', [448,25,269],.172],
   'Paper path': [[...open,'covers'], [-.26,-1,.79], 'Threading the web',
     'The front reel halves are hidden. Follow the 58 mm strip from the left roll, through the feed and reader, to the right roll. The motors exchange roles on reverse moves.'],
   'Reader': [[...open,'display'], [0,-1,.002], 'Reader and mirror',
@@ -455,12 +457,12 @@ const purchases=[
   [/608-ZZ|8 mm shafts|#9 O-rings|acetal rod/,'Paper path'],
   [/assorted springs|optical slot sensor/,'Motion',1],
   [/camera|mirror|Mini3/,'Reader'], [/poplar plywood|poplar cleats/,'Exploded'],
-  [/walnut plywood|smoke gray/,'Exterior']
+  [/walnut plywood|smoke gray/,'Exterior'], [/edge banding/,'Edging'],
+  [/vinyl decal|cream white/i,'Face',0]
 ];
 function locatePart({Part:name,Budget:budget}){
-  const target=budget==='Finish'
-    ? [null,/vinyl decal|cream white/i.test(name)?'Face':'Exterior',0]
-    : purchases.find(([pattern])=>pattern.test(name));
+  const target=purchases.find(([pattern])=>pattern.test(name)) ||
+    (budget==='Finish' ? [null,'Exterior',0] : null);
   if(!target) return null;
   const [,view,detail]=target;
   return ()=>{
@@ -670,7 +672,7 @@ async function init(){
   listen();
   player();
   dimensions();
-  const routes={'#power':'Power','#adapter':'Power','#panel':'Power','#controller':'Controller','#face':'Face','#parts':'Face','#motion':'Motion','#exterior':'Exterior'};
+  const routes={'#power':'Power','#adapter':'Power','#panel':'Power','#controller':'Controller','#face':'Face','#parts':'Face','#motion':'Motion','#exterior':'Exterior','#edging':'Edging'};
   function navigate(){
     const view=routes[location.hash] || 'Motion';
     setView(view);

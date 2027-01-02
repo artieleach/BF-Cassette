@@ -2,7 +2,7 @@
 Removable front,1,PureBond 1727 walnut,5.16,489.00,286.50,490.00,287.00,"Left, right, top",286.50 + 286.50 + 490.00,0.00,0.00,Mark apertures from finished edges. Add 13 mm to heights from panel bottom for case coordinates.
 Upper back,1,PureBond 1727 walnut,5.16,489.00,211.50,490.00,212.00,"Left, right, top",211.50 + 211.50 + 490.00,0.00,289.50,Utility face inside. Keep both rear brackets clear.
 Lid,1,PureBond 1727 walnut,5.16,489.00,169.68,490.00,169.68,"Left, right",169.68 + 169.68,492.00,0.00,Walnut faces up. Fit between the front and upper back.
-Lower service cover,1,PureBond 1727 walnut,5.16,489.00,74.50,490.00,75.00,"Left, right, top",74.50 + 74.50 + 490.00,492.00,172.68,"100 × 34 opening at case x 333, height 48. Radius 4. Keep cover removable."
+Lower service cover,1,PureBond 1727 walnut,5.16,489.00,74.50,490.00,75.00,"Left, right, top",74.50 + 74.50 + 490.00,492.00,172.68,"100 × 34 opening, R4. Viewed from the back, center 157 from finished left and 35 from bottom (case x 333, height 48)."
 Step return,1,PureBond 1727 walnut,5.16,489.00,40.00,490.00,40.00,"Left, right",40.00 + 40.00,492.00,250.18,Walnut faces up. Fits between upper back inner plane and service cover inner plane.
 Left side,1,PureBond 1727 walnut,5.16,209.68,281.84,209.68,281.84,None,,492.00,293.18,"Walnut face up, front at right. Remove 40 × 212 from upper left."
 Right side,1,PureBond 1727 walnut,5.16,209.68,281.84,209.68,281.84,None,,704.68,293.18,"Walnut face up, front at left. Remove 40 × 212 from upper right."

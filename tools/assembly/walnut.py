@@ -52,11 +52,10 @@ def coordinates(group, name, material, pos, normal):
         v = np.where(abs(up)>.8, 1364+.42*depth, 1504)
     elif material == 'walnutEdge':
         # Grain runs along each strip, including the short vertical ends.
-        lengths = np.ptp([x, height, depth], axis=1)
-        along = (x, height, depth)[np.argmax(lengths)]
-        across = height if lengths[1]<1 else depth
+        along, across, _ = sorted((x,height,depth), key=np.ptp, reverse=True)
         u = 64 + 3.6*along
         v = 1190 + 2*(across-across.min())
+        assert v.max() < 1216, name
     else:
         key = next(k for k, p in PANELS.items() if name.startswith(p.name+' ·'))
         if group == 'sides':

@@ -2,6 +2,12 @@
 from pathlib import Path
 from decimal import Decimal
 import csv
+from itertools import combinations
+from tempfile import TemporaryDirectory
+import sys
+
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'tools'))
+import shell as mill
 import fitz
 
 with Path('docs/Parts.csv').open(encoding='utf-8-sig',newline='') as f:
@@ -74,13 +80,44 @@ for name in ('Reel-to-Reel-Parts','Cassette-Cutaway'):
             assert all(term in doc[3].get_text() for term in
                        ('powerblockservice','PowerBlock SWITCH','PowerBlock LED','BCM 24'))
             print(len(rows),'purchase lines,',sum(bool(r['Listing']) for r in rows),'linked listings')
-# Checks use the nominal deck and panel thicknesses from the drawings.
-assert 180-5.6-(116+53.5)>4.8 and 220-5.6-(155+53.5)>5.8
-assert 287+212+75+40+168.8+281.4+5*3<48*25.4
-assert max(490,2*208.8+3)<24*25.4
-# Front, lid and upper back on one film roll. Two rear pieces and two
-# sides on the other, allowing 4 mm per edge for trimming.
-assert max(3*498,2*498+2*(208.8+8)) < 78*25.4 and 287+8 < 17*25.4
+# One walnut sheet, saw allowance, grain and banding. Both side blanks
+# stay parallel to the long axis, their upper rear corners are mirrored.
+assert mill.T == round(.203*25.4, 2)
+assert round(mill.UPPER_IN-169.5,2) == 5.34
+assert round(mill.LOWER_IN-208.5,2) == 6.34
+assert mill.LID==169.68 and (mill.SIDE_DEPTH,mill.SIDE_HEIGHT)==(209.68,281.84)
+with TemporaryDirectory() as tmp:
+    path = Path(tmp)/'cut.csv'
+    mill.export(path)
+    assert path.read_bytes()==Path('docs/Cut-List.csv').read_bytes()
+panels = list(mill.PANELS.values())
+assert len(panels)==7
+strips = [length for p in panels for length in p.strips]
+assert len(strips)==13 and round(sum(strips),2)==3034.36
+assert sum(strips)+30*len(strips)<25*12*25.4
+for p in panels:
+    w,h=p.blank
+    assert w+2*mill.BAND*(p.bands>0) == p.length
+    assert h+mill.BAND*(p.bands==3) == p.cross
+    assert all(0<=corner<=span-n for corner,span,n in zip(p.origin,mill.SHEET,p.blank))
+for a,b in combinations(panels,2):
+    assert any(x+w+mill.KERF<=y+1e-8 or y+v+mill.KERF<=x+1e-8
+               for x,w,y,v in zip(a.origin,a.blank,b.origin,b.blank)),(a,b)
+
+with fitz.open('docs/Walnut-Layout.pdf') as guide, fitz.open('docs/Cassette-Cutaway.pdf') as cutaway:
+    assert len(guide)==1 and guide[0].rect==fitz.Rect(0,0,792,612)
+    sheets = [d['rect'] for d in guide[0].get_drawings()]
+    assert any(abs(b.width-48*72/5)<.01 and abs(b.height-24*72/5)<.01 for b in sheets)
+    text = guide[0].get_text()
+    sizes = cutaway[3].get_text()
+    for p in panels:
+        blank = f'{p.blank[0]:g} × {p.blank[1]:g}'
+        assert blank in text and blank in sizes and f'{p.length:g} × {p.cross:g}' in sizes
+    assert text.count('REMOVE  40 × 212')==2
+    assert '0.50 mm' in sizes and '5.16 mm' in sizes
+    assert '5.34 mm' in cutaway[2].get_text() and '6.34 mm' in cutaway[2].get_text()
+    assert all(0<=w[0]<w[2]<=792 and 0<=w[1]<w[3]<=612 for w in guide[0].get_text('words'))
+print('Single 24 × 48 in sheet, 3 mm kerfs, mirrored notches and 13 walnut strips passed.')
 assert 490 < 20*25.4 and 287 < 12*25.4
 # Check physical print size, including the scale on the paper fitting guide.
 with fitz.open('docs/assembly/Turing-01-Decals.pdf') as doc:

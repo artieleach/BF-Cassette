@@ -7,7 +7,9 @@ A tabletop Brainfuck interpreter built into an oversized cassette. The program m
 ## Start here
 
 - [Inspect the walnut enclosure](docs/assembly/Turing-01.html#exterior) and [finish the square-cut panels](hardware/README.md#walnut-finish). The [full-size decals](docs/assembly/Turing-01-Decals.pdf) and [paper fit check](docs/assembly/Turing-01-Control-Strip.pdf) use the same artwork as the model.
-- [Open the cut list](docs/Cut-List.csv) before cutting the walnut plywood. Measure the sheet first. The design assumes 5.16 mm (0.203 in) for the nominal ¼ in stock. Mark the walnut face of each panel so it faces out.
+- Use the [cut list](docs/Cut-List.csv) and [one-sheet cutting plan](docs/Walnut-Layout.pdf) for the walnut plywood. Measure the sheet first. The design assumes 5.16 mm (0.203 in) for the nominal ¼ in stock. Mark the walnut face of each panel so it faces out.
+- [Mark the front and both back panels](hardware/README.md#drill-and-cut-templates) after edge banding. Print the 1:1 templates on [US Letter](docs/Panel-Templates-Letter.pdf), [A4](docs/Panel-Templates-A4.pdf) or [one 24 × 36 in sheet](docs/Panel-Templates-24x36.pdf). Use Actual size and measure the 50 mm square before drilling.
+- [Mark the base and spring roller risers](hardware/README.md#base-and-riser-templates) with the [US Letter](docs/Base-Template-Letter.pdf), [A4](docs/Base-Template-A4.pdf) or [single 18 × 24 in](docs/Base-Template-18x24.pdf) patterns. Tape the base template to the top face with the front edge toward you.
 - [Operate the front panel](docs/assembly/Turing-01.html#face) to run BB(2), pause, advance one row or reset the paper. Turn the speed dial and watch the byte LEDs. [Search the parts list in 3D](docs/assembly/Turing-01.html#parts).
 - [Follow the power cable](docs/assembly/Turing-01.html#adapter) from the external adapter to the rear panel. Select **Wiring** to look inside.
 - [Watch the tape reverse](docs/assembly/Tape-motion.mp4) or [compare the two spring rollers at half speed](docs/assembly/Roller-reversal.mp4).
@@ -68,9 +70,15 @@ python3 -m venv .venv
 .venv/bin/python tools/build_parts.py
 .venv/bin/python tools/build_gpio.py
 .venv/bin/python tools/build_bench_guide.py
+.venv/bin/python tools/shell.py
+.venv/bin/python tools/build_layout.py
+.venv/bin/python tools/build_templates.py
+.venv/bin/python tools/build_base_template.py
 .venv/bin/python tools/build_cutaway.py
 .venv/bin/python tools/export_drawings.py
 .venv/bin/python tests/check_documents.py
+.venv/bin/python tests/check_templates.py
+.venv/bin/python tests/check_base_templates.py
 .venv/bin/python tests/geometry.py
 .venv/bin/python tests/geometry_b.py
 .venv/bin/python tests/test_reader.py

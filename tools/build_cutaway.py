@@ -274,7 +274,7 @@ def front():
  arrow(53,108,108,108,o,4.3,17)
  text(126,101,'PAPER PATH',17.6,'M',red)
  text(283,101,'Leave 1 m blank at each end. Step 8 mm right per command. On a backward jump, reverse all three motors.',18.7,'R',ink)
- footer('WALNUT SHELL    /    490 × 300 mm FACE    /    Ø118 mm REELS','NEAR SUPPORTS AND REEL FLANGES CUT AWAY FOR CLARITY')
+ footer('WALNUT SHELL    /    490 × 300 mm INCLUDING BASE    /    Ø118 mm REELS','NEAR SUPPORTS AND REEL FLANGES CUT AWAY FOR CLARITY')
  c.showPage()
 snippet=pt.DEMOS['bb2'][7:16][::-1]
 front()
@@ -329,6 +329,9 @@ def optics():
   p=c.beginPath();p.moveTo(x-10,y+2);p.curveTo(x-4,y+9.6,x+4,y+9,x+10,y+1.7);c.drawPath(p,**style(None,ink,.31))
  eye(-22,73)
  text(-22,62.4,'Viewer',3.75,'B',ink,'c')
+ text(-4,46.7,f'{T:g} mm face',3.3,'B',walnut,'r')
+ wire([(-6,45.2),(-6,42.5),(T/2,42.5)],walnut,.28)
+ dot(T/2,42.5,.47,walnut)
  text(-15.5,110.4,'Front slit',3.75,'B',ink,'c')
  wire([(-15,108),(-15,93),(-5,80.5),(1,80.5)],mid,.29);dot(1,80.5,.55,mid)
  # Reader bed and paper
@@ -445,7 +448,7 @@ def optics():
  assert para(511,198,395,'Set the mirror pivot 52.7 mm behind the front and 72.7 mm above the base bottom. Light the paper with two white LED modules through frosted offcuts. Keep the red cursor just above the paper.',18.5,24)<=5
  text(952,228,'One command, two views',22,'T')
  assert para(952,198,434,'Measure from the front edge of the strip. Center the symbols at 10 mm and the nine code lanes at 18 to 50 mm, spaced 4 mm apart. Update the print template and reader to match.',18.5,24)<=5
- footer('FRONT-SURFACE GLASS    /    100 × 17 × 1.9 mm','BRIDGE    /    128 × 10 × 2 mm    /    PRINTED SIDE UP')
+ footer('FRONT-SURFACE GLASS    /    100 × 17 × 1.9 mm','BRIDGE    /    128 × 10 × 2.03 mm    /    PRINTED SIDE UP')
  c.showPage()
 optics()
 def motor_profile(z,y):
@@ -608,7 +611,7 @@ def decals():
 def panel():
  head('04','The walnut enclosure','PANEL LAYOUT')
  text(1390,815,'All sizes in mm   /   Measure stock and allow for the saw kerf',18,'R',mid,'r')
- start(78,278,1.50)
+ start(82,294,1.48)
  rect(1.7,-2,490,300,0,'#C2AA83')
  rect(0,0,490,300,0,walnut,ink,1)
  for i in range(1,143):
@@ -659,7 +662,8 @@ def panel():
  dim(-9,0,-9,300,'300',1,8)
  for X,Y,V in [(36,194,1),(297,73,2),(52,37,3)]:bubble(X,Y,V,8,ink)
  end()
- text(78,247,f'BRASS SCREWS    /    X = {SCREW_X:g} AND {490-SCREW_X:g}    /    HEIGHTS 22 AND 288',14.5,'M',mid)
+ text(82,264,f'BRASS SCREWS    /    X = {SCREW_X:g} AND {490-SCREW_X:g}    /    HEIGHTS 22 AND 288',14.5,'M',mid)
+ text(82,241,'LOWER BACK    /    100 × 34 OPENING, R4    /    FRONT-VIEW CENTER (333, 48)',14.5,'M',mid)
  tx=854
  text(tx,747,'Walnut plywood cut list',25,'T')
  text(tx,717,f'One 2 × 4 ft sheet at {T:g} mm. First dimension follows the grain.',17,'R',mid)
@@ -682,11 +686,11 @@ def panel():
  text(tx,295,'Base and reference points',21,'T')
  assert para(tx,269,536,'Cut a 490 × 220 poplar base. Set the deck top 13 above the bottom. Measure all centers from the lower left of the assembled case.',17,21)<=2
  line(49,224,1390,224,rule,1.3)
- for j,(title,txt) in enumerate([('Reel window','Cut a 364 × 130 rounded opening at (245, 191). Fit a 390 × 150 smoke panel behind it. Keep the viewing area clear of glue.'),('Instruction slit','Center the 72 × 18 slit at (245, 73). Back it with 100 × 30 clear acrylic. The 128 × 10 cursor bridge sits in the arms behind it.'),('Optional controls','Drill four 16 mm holes at height 37 and x = 75, 97, 119, 141. Fit the dial at (371, 37). Verify the encoder bushing before drilling.')]):
+ for j,(title,txt) in enumerate([('Reel window','Center the 364 × 130 opening at (245, 191). Cut R65 ends. Fit a 390 × 150 smoke panel behind it. Keep glue out of the viewing area.'),('Instruction slit','Center the 72 × 18 slit at (245, 73). Cut R3 corners. Fit a 100 × 30 clear cover behind it. The arms hold the 128 × 10 cursor bridge.'),('Optional controls','Drill four 16 mm holes at height 37 and x = 75, 97, 119, 141. Fit the dial at (371, 37). Verify the encoder bushing before drilling.')]):
   X=50+j*454
   bubble(X+14,188,j+1,14.3,ink);text(X+36,181,title,21.6,'T')
   assert para(X,151,422,txt,17.2,21.5)<=4
- footer('SATIN WALNUT    /    BLACK BASE EDGE    /    TWO VINYL DECALS','CHECK THE FIT BEFORE CUTTING    /    SEE CUT-LIST.CSV')
+ footer('SATIN WALNUT    /    BLACK BASE EDGE    /    TWO VINYL DECALS','CHECK THE FIT BEFORE CUTTING    /    SEE Cut-List.csv')
  c.showPage()
 panel()
 c.save()

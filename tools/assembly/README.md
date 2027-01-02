@@ -14,9 +14,10 @@ python3 -m venv .venv-assembly
 .venv-assembly/bin/python tools/assembly/print_decals.py
 ```
 
+- [`shell.py`](../shell.py) defines the measured plywood thickness, installed band allowance, cut sizes and placement used by the model and drawings. Run `python3 tools/shell.py` and `python3 tools/build_layout.py` to regenerate the CSV and sheet layout. Keep `wall` in the mirror SCAD source in sync and re-export the arm before rebuilding. Regenerate the cutaway after the model so it uses the current face SVG.
 - `geometry.py` loads the prints and supplies shared primitives.
 - `case.py` lays out the cabinet, controls, LEDs and reels. Its `decals()` function supplies both the installed graphics and the untrimmed print shapes. The build writes `Turing-01-Walnut.svg` alongside the GLB. Run `print_decals.py` to rebuild the 20 × 12 in print PDF and Letter-size control strip proof after changing the geometry or palette.
-- `walnut.py` generates the embedded texture and maps the grain to the outside of the cabinet. The bare interior veneers and black deck edge share the texture so each panel remains one selectable mesh. No external image files are needed.
+- `walnut.py` generates the embedded texture and maps the grain to the outside of the cabinet. It samples each panel at its cut-list position. The light utility backs, unbanded cuts, walnut edging and black deck edge share that texture. Each of the 13 strips is individually selectable. No external image files are needed.
 - `transport.py` fits the rollers and derives the paper tangents and print positions.
 - `power.py` builds the motor stacks, Pi, drivers, rear plate, single DC inlet, DPST rocker, insulated sockets, status LED, converter, PowerBlock and example wiring. The `power` group stays visible with the back removed. The `adapter` group contains the external power supply. Use `#adapter` for the desktop supply, `#panel` for the rear panel, `#power` for the rear wiring and `#controller` for the Pi header and PowerBlock.
 - `optics.py` positions the mirror, bridge, lamps, camera and bed.
@@ -24,7 +25,7 @@ python3 -m venv .venv-assembly
 
 ## Offline viewer
 
-The viewer build embeds the current `docs/Parts.csv` along with the model. Rebuild it after revising the purchasing sheet. `catalog.js` displays quantities and costs from those rows. `face.js` handles presses on the 3D keys, movement of the keycaps and rotation of the encoder. Open the HTML with `#exterior` for the walnut cabinet, `#face` for the front controls or `#parts` for the purchasing sheet.
+The viewer build embeds the current `docs/Parts.csv` along with the model. Rebuild it after revising the purchasing sheet. `catalog.js` displays quantities and costs from those rows. `face.js` handles presses on the 3D keys, movement of the keycaps and rotation of the encoder. Open the HTML with `#exterior` for the walnut cabinet, `#edging` for the banded corner, `#face` for the front controls or `#parts` for the purchasing sheet.
 
 The viewer uses Three.js r180. Install the JS build tools in a temporary directory or use matching local packages. The HTML template includes the Three.js licence. The build embeds both the bundled script and a compressed copy of the GLB.
 

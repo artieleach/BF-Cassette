@@ -94,8 +94,8 @@ def check(page):
     page.locator('#purchases .locate').click()
     assert button('Controller').get_attribute('aria-pressed') == 'true'
     for query, camera in [('Adafruit 352','Adapter'),('471017268143','Rear panel'),
-                          ('Konnected','Wiring'),('walnut plywood','Exterior'),
-                          ('edge banding','Exterior'),('polyurethane','Exterior'),
+                          ('Konnected','Wiring'),('PureBond 1727','Exterior'),
+                          ('edge banding','Edging'),('polyurethane','Exterior'),
                           ('vinyl decal','Full face')]:
         search.fill(query)
         page.locator('#purchases .locate').click()

@@ -37,7 +37,7 @@ Use one aluminum hub for each reel. From inside each male half, fit four M3 × 8
 
 The feed posts have a 68 mm inside gap. Install one 608 bearing in each post from the outside. Center the capstan on the first shaft, fit both #9 O-rings and bond the capstan after dry fitting. The second shaft carries a short spacer, a 608 bearing, the center spacer, a second bearing and the other short spacer. Lower it into the open slots, retain both ends and check tire alignment.
 
-The lower drive bracket front is at depth 155. Its foot reaches 208.5 at most. For the reel brackets the corresponding depths are 116 and 169.5. The rear interior surfaces are nominally 214.4 and 174.4. Leave these gaps unobstructed. Set the motor shaft 32 above the deck. Measure the bracket’s shaft height and subtract it from 32. Fit one 1.50, 1.75 or 2.00 shim, or adjust the source to match. Check the 5 to 8 coupler for clearance and keep shaft ends apart.
+The lower drive bracket front is at depth 155. Its foot reaches 208.5 at most. For the reel brackets the corresponding depths are 116 and 169.5. The rear interior surfaces are at depths 214.84 and 174.84, leaving 6.34 and 5.34 respectively. Leave these gaps unobstructed. Set the motor shaft 32 above the deck. Measure the bracket’s shaft height and subtract it from 32. Fit one 1.50, 1.75 or 2.00 shim, or adjust the source to match. Check the 5 to 8 coupler for clearance and keep shaft ends apart.
 
 ### Four guides and two spring rollers
 
@@ -51,7 +51,7 @@ Start with 1 m of blank leader at each end. Two wraps around a 60 mm core plus t
 
 1. Check a scrap blank in the mirror tray. The target is 100 × 17 × 1.9 first-surface glass. Leave the exposed optical coating untouched. With the back of the glass against the tray, use small adhesive dots near the ends on the back only. Allow for adhesive thickness when setting focus and tilt.
 2. Drop an M3 nut into each end pocket with flats against the sidewalls. If tight, clear the slot before fitting glass. Fit an M3 × 12 screw with washer through each arm from the outside. Check that neither screw protrudes into the glass pocket.
-3. Keep the two inside arm faces 119 apart, centered about x = 245. Support them on blocks behind the removable faceplate. Set the pivot line at depth 52.7 and height 72.7 before fastening. The supplied arms assume a 5.6 mm face. Adjust wall in mirror.scad and export again if needed. The high mirror edge goes toward the front. Start at 45 degrees and lock by friction.
+3. Keep the two inside arm faces 119 apart, centered about x = 245. Support them on blocks behind the removable faceplate. Set the pivot line at depth 52.7 and height 72.7 before fastening. The supplied [arm](mirror/arm.stl) fits a 5.16 mm face. Print two. For other thicknesses set `wall` in [mirror.scad](mirror/mirror.scad) and export the arm again. The edge strips are outside the mounting area. The high mirror edge goes toward the front. Start at 45 degrees and lock by friction.
 4. Cut a clear 128 × 10 bridge from the 0.080 inch sheet. Draw two fine red lines across its underside at 60.5 and 67.5 from one end. Slide the bridge into the arm slots, centered from depths 48 to 58. Retain the ends. Check for free paper travel below the bridge. The front slit uses a separate clear cover.
 5. Use the two Ice White modules to illuminate the symbol and code bands. Frost two small clear offcuts to soften the light. Keep the lamps out of the direct view. Connect in parallel to switched 12 V power. Check for glare and shadow in both the slit and live camera.
 6. The symbol center is 10 mm from the front edge of the paper. Use nine mark centers at 18, 22, 26, 30, 34, 38, 42, 46 and 50. The mark span is now 32 mm. The drawing shows the 12th command of the BB(2) example with upcoming instructions to the left. Adjust the print orientation and camera coordinates together. The nominal camera ray passes close to the rear of the tray. Bench-test the whole view before final attachment.
@@ -127,28 +127,69 @@ The optional [PCF8574 breakout](https://learn.adafruit.com/adafruit-pcf8574/pino
 
 ## Enclosure
 
-Use the thicker sheet for the deck and offcuts for the reader bed, risers and motor shelves. The thinner shell uses a single 2 × 4 ft panel. Cut the five 490-wide pieces in sequence and place both 208.8-wide side blanks next to each other in the remainder. The layout fits with a 3 mm saw kerf. The upper rear notch on each side is 40 deep and 212 high. Screw the lower back to cleats. Keep the face removable for loading, route cable slack out of the path and mask the space behind the smoked window as desired. Keep cleats clear of motor feet and allow access to the power rocker. Check panel thickness against switch and encoder fittings. Recess locally if needed.
+The [cut list](../docs/Cut-List.csv) gives the **saw blank** and **finished size** of each panel. Use the [one-sheet layout](../docs/Walnut-Layout.pdf) for grain direction and the [front elevation](../docs/drawings/Cassette-Panels.png) for openings. The finished cabinet measures 490 wide × 300 high × 220 deep. The upper body is 180 deep and the rear step starts at height 88. All corners stay square.
+
+### Check the stock
+
+The shell uses one [PureBond 1727 walnut plywood panel](https://www.homedepot.com/p/203552966). The nominal ¼ in sheet is listed at 0.203 in, modeled here as **5.16 mm**. The walnut veneer faces out. Use the separate 13 mm poplar stock for the deck and save the offcuts for the reader bed, risers and motor shelves.
+
+Measure the plywood thickness `t` before cutting. Iron the [matching edging](https://www.homedepot.com/p/314095456) onto one edge of a square scrap, let it cool and trim it flush. Measure the change in width to find the installed band thickness `b`. The cut list allows **0.50 mm** per edge, including adhesive. If your measurements differ, use these adjustments.
+
+- **Width** of each full-width saw blank is `490 − 2b`. Subtract `b` from the finished height of the front, upper back and lower service cover. The lid and step return only get end strips.
+- **Lid depth** is `180 − 2t`. The return stays 40 deep. Both side blanks are `(220 − 2t) × (287 − t)`. The 40 × 212 notch stays the same.
+- **Mounts** follow the inside surfaces. Front and rear screw centers sit `t + 6.35` in from each finished side with the specified square cleats. Set the mirror arm's `wall` value to `t`. Check the acrylic, switch collars and encoder on the actual face.
+
+### Cut the shell
+
+Set the 48 in grain direction left to right with the walnut face up. Sheet X and Y in the CSV start at the lower left of this layout. Each cut allows a 3 mm kerf between pieces. Recalculate the positions for a different blade or stock size. The dimensions below are in mm, along the grain first.
+
+| Part | Saw blank | Finished size | Band in this order |
+| --- | ---: | ---: | --- |
+| Removable front | 489 × 286.5 | 490 × 287 | Left, right, top |
+| Upper back | 489 × 211.5 | 490 × 212 | Left, right, top |
+| Lower service cover | 489 × 74.5 | 490 × 75 | Left, right, top |
+| Step return | 489 × 40 | 490 × 40 | Left, right |
+| Lid | 489 × 169.68 | 490 × 169.68 | Left, right |
+| Sides, mirrored pair | 209.68 × 281.84 each | Same, then notch | None |
+| Poplar deck | 490 × 220 | 490 × 220 | Paint exposed edge black |
+
+1. Crosscut two 489 mm lengths. Rip the front and upper back from the first. Rip the lid, lower back, return and a strip 281.84 high from the second. Cut the two side blanks side by side from that strip.
+2. Mark both sides with the walnut face up. **The front edges face each other on the sheet.** Remove 40 wide × 212 high at the upper left of the left piece and upper right of the right piece. The other panels cover all sawn edges of the sides.
+3. Fit the 13 strips individually, allowing extra length for trimming. The exact installed length totals 3,034.36 mm. One 25 ft roll gives 7,620 mm. Start with the short ends. Cool and trim flush before fitting the continuous top strip across the ends. Leave the bottom edges, cutouts and mating surfaces bare.
+4. Dry-fit the shell on the deck. The underside of the lid is at height 294.84 and the underside of the return is at 82.84. Fix the sides to 12.7 square cleats. Place the front screws at x = 11.51 and 478.49, heights 22 and 288. Use the same x positions at heights 105 and 280 on the upper back and 22 and 74 on the lower back. Pilot-drill into the cleats. Leave the front and lower cover removable.
+5. Lay out the openings on the **finished** panels. Heights on the drawing are measured from the case bottom. Subtract 13 for heights from the bottom edge of the front or service cover. Viewed from behind, mark the [service opening](#rear-panel-and-controller) 157 from the finished left edge and 35 up from the panel bottom. Keep slack in the cables for removal.
+6. Check the hardware behind the face and rear wall. The model holds the optics and circuit boards fixed. The camera rails reach 115.84 from depth 59, the display spacers span 130.09 from depth 44.75 and the board standoffs span 13.24 from depth 161.6. These are target distances. Fit the actual supports to the measured wall positions. Keep the motor feet and power rocker clear.
+
+### Base and riser templates
+
+Print the [US Letter](../docs/Base-Template-Letter.pdf) or [A4](../docs/Base-Template-A4.pdf) set single-sided at **Actual size (100%)**. Check the 50 mm square and 100 mm rule on page 1. Join pages 2–4 from left to right, trimming the left dashed line on B2 and B3 and matching the diamonds. Page 5 has four separate riser patterns and the base coordinates. The [18 × 24 in sheet](../docs/Base-Template-18x24.pdf) includes everything at full size without joins.
+
+Check the assembled rectangle measures **490 × 220 mm**. Trim to the outside border and tape it to the **top** of the 13 mm poplar base before installing the sides. Read X from the left and Y from the front edge of the base. The gray strips show where the cabinet walls sit.
+
+| Mark | What to do |
+| --- | --- |
+| 20 plain crosses | Check the eight fixed guide feet and two feed posts over the marks. Transfer the centers. The holes through the printed feet are screw clearances. Use a smaller pilot in the wood. |
+| 10 ringed crosses | Dry-fit the feed bracket on its shim, the converter tabs and the two lamp brackets. Check the shaft and wiring clearances. Use the actual parts to confirm the centers before drilling. |
+| Shaded footprints | Mark the four corner cleats, two mirror supports, reader bed and four risers for placement. The model specifies no base screws for these blocks. |
+| Eight crosses on separate patterns | Drill the **tops of the riser blocks** for the spring roller posts. Use 55 × 16 blocks at the front and 55 × 24 at the rear, all 27 high. Match LF, RF, LR and RR to the deck labels. |
+
+Remove the paper and test the pilot bit and depth on scrap with the actual screw and foot. Use a depth stop and keep the tips inside the wood. Check the 63 mm gap between each pair of spring roller posts and the 68 mm gap between feed posts. The reel motors mount on shelves. The Pi, drivers and camera rails mount on the upper back. The sensor boards sit above the rear risers.
+
+### Drill and cut templates
+
+Print [US Letter](../docs/Panel-Templates-Letter.pdf) or [A4](../docs/Panel-Templates-A4.pdf) single-sided at **Actual size (100%)** with auto-rotate enabled. Turn off scaling and mirroring. Check page 1 first. The square should measure 50 mm both ways and the long rule should measure 100 mm. A print shop can use the [single 24 × 36 in sheet](../docs/Panel-Templates-24x36.pdf) to skip taping.
+
+1. Separate pages 5–7 at the dotted line. Join F1–F3 above F4–F6 for the front, U1–U3 for the upper back and L1–L2 for the lower back. Trim each incoming sheet at the left dashed line, overlap it onto the preceding sheet and match the diamonds. Trim the upper dashed line of the lower front row and overlap it onto the top row.
+2. Check that each assembled plywood pattern measures **490 mm across**. Trim to the gray outline and tape it to the outside walnut face with the banded edge at the top. The templates already account for the deck and step. The single lower rear opening sits to your left as you face the back.
+3. Mark the **S** centers above the cleats. Verify the inset against your stock thickness as described [above](#check-the-stock). Choose clearance and pilot sizes for the actual screws. Use **P** to match the four acrylic plate fasteners to the lower cover. Check their length against the plywood and acrylic together.
+4. Leave the saw line on the part and finish to the line. The small corner crosses in the slit and service opening locate 6 and 8 mm drills respectively. The R65 marks are compass centers. Skip unused controls and check the encoder bushing against the nominal 7.2 mm opening on scrap. Use the rocker, LED and jack pattern only on the [separate acrylic plate](#rear-panel-and-controller).
 
 ### Walnut finish
 
-Keep the revision B cuts and square corners. The [exterior](../docs/assembly/Exterior.png) shows a satin walnut effect on birch plywood. The [parts list](../docs/Parts.csv) groups the supplies under **08 Finish**. The grain and sheen in the render are illustrative. Test the film, primer and decal on an offcut first.
-
-1. **Dry-fit the front.** With the windows and controls off, print the [control strip proof](../docs/assembly/Turing-01-Control-Strip.pdf) on Letter paper at 100%. Check its 50 mm scale, cut out the two pieces and tape them together. The 426 × 79 mm strip sits flush with the bottom of the removable front, 32 mm in from each side. The button centers are 22 mm apart. Check all openings against the parts in hand.
-2. **Prepare the panels.** Fill any exposed voids, smooth the edges and remove the dust. Prime the unfinished birch and let it dry. Follow the [film maker's preparation and application notes](https://www.d-c-fix.com/us-en/faq-moebelfolie/diy-260125.html). Paint the exposed perimeter of the 13 mm poplar deck satin black. Leave the deck top and interior faces bare.
-3. **Apply the film panel by panel.** Run the grain across the front, lid and rear pieces and front to back on the sides. Smooth from the center out. Trim each piece at its own seams so the front and rear service cover can still come off. Cover visible plywood edges with narrow strips from the offcuts. Keep film off mating faces and out of openings.
-4. **Fit the two decals.** The [print PDF](../docs/assembly/Turing-01-Decals.pdf) centers the [490 × 287 mm artwork](../docs/assembly/Turing-01-Walnut.svg) on one 20 × 12 in sheet. Request one unscaled rectangular print on opaque white vinyl with matte lamination. Trim the ivory label and espresso strip separately by hand. Center the ivory label on the reel window, then position the lower strip as in step 1. Open the windows and control holes before installing trim. If omitting the controls, use only the upper decal or remove the control markings and fill the five holes in the SVG before printing.
-5. **Reassemble.** Keep the four brass screws accessible at the front corners. Check the switch and encoder threads with both film and decal fitted. For the cream reel faces, paint only the outward surfaces of the visible flanges. Keep paint off the bores, bonding surfaces and paper path. Let finishes cure before mounting parts.
-
-The following film blanks allow 4 mm extra on each edge for trimming. Dimensions are in mm, with the first dimension along the roll. Cut the rear notches on the two side pieces after alignment.
-
-| Roll | Piece | Film blank | Quantity |
-| --- | --- | ---: | ---: |
-| 1 | Front | 498 × 295 | 1 |
-| 1 | Lid | 498 × 176.8 | 1 |
-| 1 | Upper back | 498 × 220 | 1 |
-| 2 | Lower service cover | 498 × 83 | 1 |
-| 2 | Step return | 498 × 48 | 1 |
-| 2 | Sides | 216.8 × 289.4 | 2 |
+1. **Check the artwork.** Print the [control strip proof](../docs/assembly/Turing-01-Control-Strip.pdf) on Letter paper at 100%. Check the 50 mm scale and tape the two pieces together. The 426 × 79 strip sits flush with the bottom of the removable front, 32 in from each finished side. The button centers are 22 apart. Test the openings against the fittings in hand.
+2. **Finish the wood.** Protect the thin walnut face when trimming the edging. Sand lightly with the grain. Test the clear finish on a banded offcut. Apply at least three coats of [satin polyurethane](https://www.homedepot.com/p/100276302) to the walnut face and matching edges, following the label for recoating and curing. The [exterior](../docs/assembly/Exterior.png) shows natural walnut without stain. The actual grain will vary. Paint the exposed 13 mm poplar deck edge satin black.
+3. **Fit the two decals.** Check adhesion on the fully cured sample. The [print PDF](../docs/assembly/Turing-01-Decals.pdf) centers the [490 × 287 mm artwork](../docs/assembly/Turing-01-Walnut.svg) on one 20 × 12 in sheet. Request one unscaled rectangular print on opaque white vinyl with matte lamination. Trim the ivory label and espresso strip separately by hand. Center the ivory label on the reel window, then position the lower strip as in step 1. Open the windows and control holes before installing trim. If omitting the controls, use only the upper decal or remove the control markings and fill the five holes in the SVG before printing.
+4. **Reassemble.** Keep the four brass front screws accessible. Check the switch and encoder threads with the decal fitted. For the cream reel faces, paint only the outward surfaces of the visible flanges. Keep paint off the bores, bonding surfaces and paper path. Let finishes cure before mounting parts.
 
 ### Exporting prints
 

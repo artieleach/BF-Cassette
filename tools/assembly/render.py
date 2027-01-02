@@ -11,6 +11,7 @@ OUT = Path(__file__).resolve().parents[2]/'docs/assembly'
 OPEN = ['front','mask','lid']
 VIEWS = {
     'Exterior': ((.341,-1,.082),(245,103,149),589,[]),
+    'Edging': ((.78,-1,.68),(443,34,260),181,[]),
     'Inside': ((-.315,-1,.29),(245,91,150),635,OPEN+['sides']),
     'Paper': ((-.24,-1,.61),(245,94,157),669,OPEN+['sides']),
     'Drive': ((.56,1,.53),(245,108,130),706,OPEN+['back','sides']),

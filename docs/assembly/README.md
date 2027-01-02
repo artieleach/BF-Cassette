@@ -6,7 +6,9 @@ Open [the interactive model](Turing-01.html) locally in a browser with WebGL 2. 
 
 ### Walnut enclosure
 
-Open [Exterior](Turing-01.html#exterior) for the whole cabinet or [Face](Turing-01.html#face) to see the controls straight on. The model and the [finish schedule](../../hardware/README.md#walnut-finish) use walnut film on the seven birch shell pieces, four brass front screws and a black edge on the poplar deck. The inside faces stay light. The espresso trapezoid is a flat decal on the existing removable front.
+Open [Exterior](Turing-01.html#exterior) for the whole cabinet or [Face](Turing-01.html#face) to see the controls straight on. The seven shell pieces use 5.16 mm walnut plywood with a clear satin finish. The [corner close-up](Edging.png) shows how the matching edge strips meet. Four brass screws hold the front on, and the exposed poplar deck edge is black. The inside faces stay light. The espresso trapezoid is a flat decal on the existing removable front.
+
+The [cut list](../Cut-List.csv) separates saw sizes from finished sizes. The [sheet layout](../Walnut-Layout.pdf) shows the grain, mirrored side notches and 13 strips of [walnut edging](../../hardware/README.md#walnut-finish).
 
 The [20 × 12 in print sheet](Turing-01-Decals.pdf) contains both decals at actual size. Use the [Letter-size paper proof](Turing-01-Control-Strip.pdf) to check the controls first. The [editable SVG](Turing-01-Walnut.svg) has a 490 × 287 mm canvas matching the removable panel. Search for **08 Finish** in the [parts list](Turing-01.html#parts) to find the supplies.
 
@@ -55,6 +57,7 @@ Drag to rotate, scroll or pinch to zoom, and right-drag to pan. Select a part to
 | View | What to look for |
 | --- | --- |
 | [Exterior](Exterior.png) · [Straight on](Front.png) | The walnut finish, smoked acrylic, LED byte display and optional controls. |
+| [Walnut edging](Edging.png) · [Open in 3D](Turing-01.html#edging) | The end strip on the lid, the top and side strips of the removable face, and the brass corner screw. |
 | [Inside](Inside.png) · [Exploded](Exploded.png) | How the deck, reel plane, rear electronics and shell fit together. The exploded offsets are for visibility. |
 | [Paper path](Paper.png) · [Threading detail](Threading.png) | The 58 mm web passes under the white rods, over the spring rollers and through the pinch drive. The first view hides the two front reel halves. |
 | [Reader](Reader.png) | The mirror reflects the printed symbols through the cursor bridge. The lens looks straight down at the separate code band. |
@@ -70,7 +73,7 @@ The model shows the steady running light. At OFF, the drives and lamps lose powe
 
 ## How closely it matches the build
 
-The assembly uses all 28 installed prints from the [hardware schedule](../../hardware/README.md) at their original scale, including the embossed reel halves and the example 1.75 mm shim. The bearing gauge is a bench tool. The model shows cream reels, a dark window mask and the optional buttons and speed dial. The walnut grain and sheen are illustrative. Film and paint are surface finishes in the model. Check the actual thickness at the controls before final assembly.
+The assembly uses all 28 installed prints from the [hardware schedule](../../hardware/README.md) at their original scale, including the embossed reel halves and the example 1.75 mm shim. The bearing gauge is a bench tool. The model shows cream reels, a dark window mask and the optional buttons and speed dial. The walnut grain and sheen are illustrative. The model includes 0.50 mm of edging on each banded edge. Clear finish and paint are surface treatments. Check the actual thickness at the controls before final assembly.
 
 The enclosure, motion axes, web and optics follow the [revision B drawings](../Cassette-Cutaway.pdf). The stationary model shows BB(2) command 12 under the cursor. Wound rolls are shown as annuli at the illustrated diameters. Motors, bearings, electronics and other purchased parts are reconstructed from the drawings and parts list. The camera board uses the [B0292 outline and mounting pattern](https://www.welectron.com/mediafiles/productimg/arducam/Amazon/B0292_8MP_IMX219_Autofocus_USB_Camera_Datasheet.pdf).
 
@@ -78,10 +81,12 @@ The enclosure, motion axes, web and optics follow the [revision B drawings](../C
 | --- | ---: |
 | Enclosure width × height × base depth | 490 × 300 × 220 mm |
 | Upper body depth | 180 mm |
+| Walnut plywood thickness / installed edge allowance | 5.16 / 0.50 mm |
+| Lid depth / side blank depth | 169.68 / 209.68 mm |
 | Paper centre behind front face | 72 mm |
 | Lateral paper clearance at each reel flange | 1 mm |
-| Upper bracket foot to rear wall | 4.9 mm |
-| Feed bracket foot to service cover | 5.9 mm |
+| Upper bracket foot to rear wall | 5.34 mm |
+| Feed bracket foot to service cover | 6.34 mm |
 | Gap between shaft ends inside coupling | 2 mm |
 | Rear plate width × height × thickness | 130 × 54 × 2.03 mm |
 | Converter input routes / supplied leads | 62 and 63 mm / about 120 mm each |
